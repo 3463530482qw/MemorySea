@@ -1,7 +1,7 @@
 {
 
     "scene": {
-        "mainMenu": "dll/mainMenu/mainMenu.dll",
+        "主菜单": "dll/mainMenu/mainMenu.dll",
         "pixelDungeon": "dll/pixelDungeon/pixelDungeon.dll"
     },
 
