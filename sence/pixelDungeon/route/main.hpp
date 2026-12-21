@@ -1,0 +1,46 @@
+class Route {
+    public:
+        #include "english/available/function.inl"
+        #include "中文/可用/函数.inl"
+    private:
+        #include "english/available/internal/variable.inl"
+        #include "english/available/internal/function.inl"
+    public:
+        Route();
+        ~Route();
+};
+using 路线 = Route;
+#include "main.inl"
+#include "english/method/public/load.inl"
+#include "english/method/public/frame.inl"
+#include "english/method/internal/private_roll.inl"
+#include "english/method/internal/private_reset.inl"
+#include "english/method/internal/private_link.inl"
+#include "english/method/internal/private_ancestor.inl"
+#include "english/method/internal/private_step.inl"
+#include "english/method/internal/private_walk.inl"
+#include "english/method/internal/private_paths.inl"
+#include "english/method/internal/private_trim.inl"
+#include "english/method/internal/private_blocked.inl"
+#include "english/method/internal/private_assign.inl"
+#include "english/method/internal/private_jitter.inl"
+#include "english/method/internal/private_layout.inl"
+#include "english/method/internal/private_generate.inl"
+#include "english/method/internal/private_can.inl"
+#include "english/method/internal/private_on_trail.inl"
+#include "english/method/internal/private_inside.inl"
+#include "english/method/internal/private_pick.inl"
+#include "english/method/internal/private_apply.inl"
+#include "english/method/internal/private_mark_hot.inl"
+#include "english/method/internal/private_fill.inl"
+#include "english/method/internal/private_label.inl"
+#include "english/method/internal/private_line.inl"
+#include "english/method/internal/private_block.inl"
+#include "english/method/internal/private_ring.inl"
+#include "english/method/internal/private_chevron.inl"
+#include "english/method/internal/private_paint_sea.inl"
+#include "english/method/internal/private_paint_back.inl"
+#include "english/method/internal/private_paint_edges.inl"
+#include "english/method/internal/private_paint_nodes.inl"
+#include "english/method/internal/private_paint_side.inl"
+#include "english/method/internal/private_paint.inl"

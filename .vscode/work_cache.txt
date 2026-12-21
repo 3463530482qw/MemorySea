@@ -331,37 +331,19 @@
     MemorySea.exe 重链 + 场景重建 + 运行 8s 后关窗正常、stderr 干净;
     扫描确认全库已无 #pragma once / #ifndef LUOS_ 保护。
 
-记录(主菜单清空 + 槽位容器:只做资源层,已完成):
-  阁下的要求:删掉现有主菜单内容,素材全部删除,只留干净模块;用 json 添加游戏内容,
-  不写死任何一个资源。顺序是:先资源加载 -> 再做绘制命令 -> 最后碰应用内行为。
-  删除(源与 build 运行副本全删,不可恢复):
-  - image/mainMenu(1.png、character.png)、json/mainMenu(images.json、line.json)
-  - build/image/mainMenu(含 2.png、3.png、character_top/bottom.png、line1-3、model 30 张)
-  - build/json/mainMenu、build/json/mainMenu.json、build/ini/mainMenu(旧字体 ini)
-  - build/dll/mainMenu 下旧 .o 与 .o.tmp
-  资源层(类 Slot,别名 槽位;由主菜单模块自行持有):
-  - sence/mainMenu/slot/:main.hpp、english/available 三件、english/method 下
-    load、image_batch_load、font_batch_load、image、font、clear、internal/private_group、
-    中文/可用/函数.inl(装载/清空/获取图片/获取字体)。一函数一文件,均在 35 行内。
-  - 成员:images(名字 -> 素材路径)、fonts(名字 -> unique_ptr<Font>)。
-  - 图片不复制像素:装载时用图片模块的 find 解一次(路径不对当场报),像素仍归 Image 缓存。
-  - 命令层image/text/picture/line、绘制包 mount/draw 本轮不做,按要求留到下一步。
-  配置(json/mainMenu/slot.json,运行副本同步 build/json/mainMenu/):
-  {
-      "resource": {
-          "image": { "图片": { "path": "" } },
-          "font": { "字体": { "path": "" } }
-      }
-  }
-  契约:resource 段按种类分组,组内 名字 -> { path };path 为空或键缺失就当没素材,跳过不报错;
-  段缺失也当空表。取名与条数都由配置决定,代码里没有任何素材名。
-  验证(CCACHE_DISABLE=1 重建 mainMenu.dll):
-  - 空 path 骨架:跑 6s,stdout/stderr 均空。
-  - 填真实素材(image/icon/icon.png + font/LXGWWenKaiLite-Light.ttf):跑 6s 无异常。
-  - 故意填不存在的路径:stderr 立刻报 "Image::find => Image failed to load: ... (can't fopen)",
-    说明装载期校验生效。注:异常走到 main.cpp 的 catch 后,主循环前窗口火山未初始化,会再冒出
-    一条 "Window::router => Vulkan not initialized",属既有错误路径,不在槽位模块内。
-  - 验证后 build 侧配置已还原为空 path 骨架。
+记录(主菜单界面,已完成):
+  槽位仍是 json「主菜单」-> dll/mainMenu/mainMenu.dll,导出函数名必须是「主菜单」。
+  源在 sence/mainMenu,类 Menu,一函数一文件。字体路径只写在 json/mainMenu/menu.json。
+  画面:1600x900 夜海渐变,标题「记忆之海」,金线,疏星,淡海平线。选中是菱形加下划线,不要灰框。
+  主菜单是单个场景,不改目标场景。记录是浮层,不是换页也不是新场景;点外侧或 Esc 关闭。离开或 Esc(浮层未开时)关窗。
+  每帧会变的量在 while 前声明,循环里赋值,不在循环里写 const。
+  方向键换选中,回车或点击确认。居中锚点是画布宽的一半(800),不要按屏幕像素再往左挪。
+  坑:项目类型不要写进 Gnik_luos。Menu 在场景自己的全局作用域,库类型才加 Gnik_luos::。
+  坑:鼠标 y 从屏幕顶算,世界 y 向上,命中用 logic_height - mouse.y。
+  坑:按键走 key.press(GetAsyncKeyState),不是 SDL 按钮事件。不要在更新包里 thread.clear(),会死锁。
+  坑:绘制命令每帧重新登记,draw 铺完即清,然后再 窗口.run()。运行目录必须是 build/。
+  坑:Start-Process 会因 NO_PROXY 重复键失败,用 Process.Start。构建用 CCACHE_DISABLE=1。
+  验证:CCACHE_DISABLE=1 python -u build.py 通过;窗口画面与上述布局一致。预览进程可关。
 记录(构建脚本统一入口,已完成):
   - 新增 build_config.py:ROOT/BUILD、第三方与工具路径、CXX_FLAGS、INCLUDE_DIRS、
     RUNTIME_DLLS/RUNTIME_DIRS,以及场景共用的 build_scene。
@@ -373,13 +355,28 @@
   强制重编通过;MemorySea.exe 运行 6s 存活、stderr 空。
   注:copydll.exe 功能已并入 build.py,文件未删;build 里旧 apitest/probe/旧 spv 未清(本轮不含清理)。
 
-记录(主菜单对齐与退出,已完成):
-  居中锚点是画布宽的一半(800),不要按屏幕像素再往左挪。
-  退出 action=exit,点击后 isrun 置假,程序结束。
+记录(角色选择界面,已完成):
+  入口:主菜单「开始」(回车或点击)切到场景「角色选择」。左上角返回或 Esc 回主菜单,不关窗。
+  源:sence/roleSelect,类 Role,一函数一文件,不进 Gnik_luos。字体只写在 json/roleSelect/role.json。
+  json/main.json 增加「角色选择」-> dll/roleSelect/roleSelect.dll,导出函数名必须是「角色选择」。
+  画面:1600x900 夜海。左栏纯色立绘,左右箭头切换,下方圆点指示并可用点击跳转。
+  右栏骨架介绍、可点一条特性(每角色记住)、难度简单/普通/困难(全局,默认普通)。
+  文案是角色一/二/三与占位。右上角「前进」与返回同款,点击切到 pixelDungeon(该场景仍是空循环)。
+  方向键左右换角色,上下换难度。鼠标 y 仍从屏幕顶算。
+  验证:CCACHE_DISABLE=1 单场景构建通过;导出表有「角色选择」;开窗画面与上述布局一致。
+  预览时曾把 main.cpp 初始场景临时改成角色选择,看完已改回「主菜单」并重链。预览窗口已关。
 
-记录(角色选择页,已完成):
-  点「开始」(action=select)进入选择页;返回按钮或 Esc 回主菜单。左右箭头、方向键切换角色,点卡片只改高亮。
-  不在更新包里 thread.clear():那会 wait 自己,死锁。舞台一次挂上,按 page 分支。
-  内容在 json/mainMenu/select.json,素材名在 slot.json,代码不写死路径。三名角色目前都是占位文案,靠描边色区分。
-  选中角色后还不进下一场景。
-  验证:mainMenu.dll 编译通过;补上 build 侧 json/image 后运行无 stderr。桌面操控未获窗口权限,实机点击未代点。
+记录(关卡路线图,已完成):
+  入口:角色选择「前进」仍切到 pixelDungeon。该场景不再是空循环。
+  源:sence/pixelDungeon/route,类 Route,不进 Gnik_luos。字体只写在 json/pixelDungeon/route.json。
+  生成:7 列 15 层、6 条随机游走。第 1 层全是战斗,第 9 层全是宝箱,第 15 层全是休息,上面单独一个首领。
+  其余房间按比例发:事件 22%、休息 12%、精英 8%、商店 5%,剩下是战斗。
+  前 5 层不放精英和休息,第 14 层起不再放休息;父子、分叉不放同一种特殊房。
+  画面:节点是独立色块,点击不切场景。白框是当前能走的下一格,金框是脚下。
+  只能沿连线向前,不能回头。点到首领只把状态改成已抵达。Esc 或左上角返回回角色选择。
+  离开再进会重新随机一条图。
+  验证:场景 DLL 与主程序已重链。开窗能看到路线、图例和起点白框。
+  背景点击进不了这套输入(鼠标走系统按键状态),走格子要阁下自己点。
+  预览时曾把初始场景临时改成 pixelDungeon,看完已改回「主菜单」并重链。预览窗口已关。
+
+

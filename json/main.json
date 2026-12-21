@@ -2,6 +2,7 @@
 
     "scene": {
         "主菜单": "dll/mainMenu/mainMenu.dll",
+        "角色选择": "dll/roleSelect/roleSelect.dll",
         "pixelDungeon": "dll/pixelDungeon/pixelDungeon.dll"
     },
 

@@ -1,0 +1,12 @@
+void Route::private_mark_hot() {
+    int pick = private_pick(pointer_x, pointer_y);
+    hot_back = pick == 1;
+    hot_boss = pick == 2;
+    hot_row = -1;
+    hot_col = -1;
+    if (pick >= 100) {
+        int index = pick - 100;
+        hot_row = index / map_width;
+        hot_col = index % map_width;
+    }
+}

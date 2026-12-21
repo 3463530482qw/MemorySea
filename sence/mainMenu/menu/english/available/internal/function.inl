@@ -1,0 +1,10 @@
+int private_hit(float x, float y) const;
+bool private_in_record(float x, float y) const;
+void private_activate();
+void private_fill(float left, float bottom, float right, float top, float z, uint8_t red, uint8_t green, uint8_t blue, float alpha);
+void private_label(float x, float top, float size, const char* value, uint8_t red, uint8_t green, uint8_t blue, float alpha, float gap);
+void private_paint();
+void private_paint_sea();
+void private_paint_title();
+void private_paint_items();
+void private_paint_record();

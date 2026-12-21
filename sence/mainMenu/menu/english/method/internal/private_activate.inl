@@ -1,0 +1,13 @@
+void Menu::private_activate() {
+    if (index == 0) {
+        场景.目标场景 = "角色选择";
+        return;
+    }
+    if (index == 1) {
+        record_open = true;
+        return;
+    }
+    if (index == 2) {
+        窗口.isrun = false;
+    }
+}
