@@ -113,27 +113,7 @@
     帧缓冲随重建刷新;MemorySea main.cpp 仍可编译(apitest.cpp 用的是旧 API,未动)。
 
 记录(Luos 火山/窗口火山 按一函数一文件拆开 + main.cpp 初始化,已完成):
-  文件拆分(阁下要求细粒度,共 56 支):
-  - luos/vulkan(19):main.hpp(类+内联声明)、english/ 下 create_instance、create_debug_messenger、
-    debug_message_callback、collect_validation_features、pick_physical_device、rate_physical_device、
-    find_graphics_queue_family、create_logical_device、find_memory_type、init,
-    available/variable+function、available/internal/function、parameters/vulkan_debug_info、vulkan_info,
-    中文/可用/函数。
-  - window_vulkan(37):main.hpp、english/ 下 initialize、find_graphics_queue_family、viewport_rect、
-    record_command_buffers、draw_frame、rebuild、destroy,available 三件套,
-    parameters/<视口|表面|交换链|渲染通道|帧缓冲|命令池|命令缓冲|同步>/main.hpp + english/*.inl
-    (rebuild; create/destroy; reset/create/create_image_views; create; create; create;
-    allocate/begin/begin_render_pass/set_viewport/end; create/wait),中文/可用/变量。
-  main.cpp 初始化(按阁下要求):
-  - 顺序:initialize → 配置文件.添加 → 场景.批量加载 → 窗口配置信息 → 窗口创建信息 → time.batch_load
-    → 图片.load+set_icon → 火山初始化信息(window_name=窗口.name) → 窗口.火山.init →
-    窗口.window_vulkan.initialize(窗口.火山, 窗口.id, 宽, 高, aspectratio, logic_width)
-    → 运行.指定场景/指定线程/specify_window → 主循环 → destroy + close。
-  - vmain.inl 去掉独立 vulkan 全局:火山以"窗口.火山"为唯一实例(旧的会与窗口成员两个实例并存,
-    运行期混用读到未初始化成员)。窗口新增 中文/可用/变量.inl:`Vulkan& 火山{vulkan};`。
-  端到端验证(真实构建路径,非仅头文件):
-  - 编译 main.cpp → 链接 D:\MemorySea\build\MemorySea.exe(--export-all-symbols + out-implib)
-    → 重新构建 sence/mainMenu/mainMenu.dll → 在 build 下运行 8s:进程存活、stdout/stderr 均无异常。
+  细粒度拆分与主程序初始化已落地,后续记录以"火山归应用持有"为准。
 
 记录(修正:火山归应用持有,窗口只借用,已完成):
   阁下指出火山是通用模块、不该被窗口拥有。原设计把 Vulkan 放进 Window 成员,已改回:
@@ -395,4 +375,11 @@
 
 记录(主菜单对齐与退出,已完成):
   居中锚点是画布宽的一半(800),不要按屏幕像素再往左挪。
-  退出 action=exit,点击后 isrun 置假,程序结束。开始不跳转。
+  退出 action=exit,点击后 isrun 置假,程序结束。
+
+记录(角色选择页,已完成):
+  点「开始」(action=select)进入选择页;返回按钮或 Esc 回主菜单。左右箭头、方向键切换角色,点卡片只改高亮。
+  不在更新包里 thread.clear():那会 wait 自己,死锁。舞台一次挂上,按 page 分支。
+  内容在 json/mainMenu/select.json,素材名在 slot.json,代码不写死路径。三名角色目前都是占位文案,靠描边色区分。
+  选中角色后还不进下一场景。
+  验证:mainMenu.dll 编译通过;补上 build 侧 json/image 后运行无 stderr。桌面操控未获窗口权限,实机点击未代点。
