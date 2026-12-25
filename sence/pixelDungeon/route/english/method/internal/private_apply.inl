@@ -21,6 +21,11 @@ void Route::private_apply(int pick) {
     if (!private_can(row, col) || trail_count >= 16) {
         return;
     }
+    if (node_kind[row][col] == kind_event) {
+        private_write_enter(row, col);
+        场景.目标场景 = "整备";
+        return;
+    }
     here_row = row;
     here_col = col;
     node_stepped[row][col] = true;

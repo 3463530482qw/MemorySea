@@ -5,6 +5,7 @@
         "角色选择": "dll/roleSelect/roleSelect.dll",
         "路线生成": "dll/routeMap/routeMap.dll",
         "pixelDungeon": "dll/pixelDungeon/pixelDungeon.dll",
+        "整备": "dll/prepare/prepare.dll",
         "战斗": "dll/battle/battle.dll"
     },
 

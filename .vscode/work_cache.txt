@@ -1,32 +1,3 @@
-坑(重要,补充):workspace-write 沙箱只许写 D:\Luos,所以 build.py 在 D:\MemorySea\build
-  写 .o 会被拒(报 Permission denied)。要验证改动可把输出指到工作区内:
-  g++ -std=c++23 -DNDEBUG -c D:\MemorySea\main.cpp -o D:\Luos\.vscode\buildcheck\main.o + 项目 include,
-  再用 build\libspine.a、libsimdjson.a 链接(命令见下方线程修复记录),exe 放回 D:\MemorySea\build 运行。
-
-记录(luos/thread 线程池竞态修复,已完成):
-  症状:运行期偶发"异常: std::bad_function_call",位置不定。
-  根因三处,全在 luos/thread:
-  1) 任务池无锁共享:worker 在锁外读 update_tasks/draw_tasks 取任务执行,主线程 pack(原无锁
-     push_back,会 reallocate)/clear(原无锁 clear(),会析构 function)并发改。任务对象被搬走
-     或被析构,worker 拿到的就是坏 function → bad_function_call。
-  2) clear 前的 wait() 是空等:原判据只看 outstanding==0,而 outstanding 在最后一个任务完成时
-     就被置 0,worker 可能仍停留在任务函数体内;clear 随即清空任务池,worker 手里的捕获对象已释放。
-  3) 任务靠 notify_one 逐个点醒,存在丢失唤醒(N 个 worker 只点 N 次,谁被唤醒不定)。
-  修法(已落地):
-  - 新增 private_update_snapshot / private_draw_snapshot:run() 在锁内把任务池拷进快照
-    (std::function 拷贝构造),worker 在锁内从快照 move 出到局部变量、解锁执行函数体、再回锁记完成。
-    worker 不再直接触碰任务池。
-  - pack/clear 全部纳入 mutex;run 的"取快照 + dispatch"在同一锁区间完成。
-  - 新增 update_quantity/draw_quantity/active_workers。wait() 判据改为 active_workers==0 且
-    (phase==IDLE 或 两阶段 claimed==quantity 且 completed==quantity)。
-  - 代际统一 uint64_t(原 current_gen/update_done_gen 是 uint64_t 而 wait_update 形参 uint32_t,
-    回绕时 >= 会失效);dispatch 收敛为私有 dispatch_locked,锁内自增并返回代际,由 run() 把返回值
-    交给 wait_update/wait_draw,不再锁外读 current_gen。
-  - 唤醒统一 notify_all,删掉 notify_one 分支。
-  验证:探针 200 轮与并发压测通过;main.cpp 编译并跑 10s 无 stderr。
-  待办(未改):D:\MemorySea\youklx\thread 是同名旧副本,不参与构建(vmode.inl 的 线程 来自 luos),
-    内含同源竞态;删除或同步请阁下定。
-
 坑(重要):DSH 沙箱下 ccache 会无限挂起(最小文件 -c 也卡死,CPU 不涨)。
   直连 g++ 与 CCACHE_DISABLE=1 均正常。构建请用:
   $env:CCACHE_DISABLE='1'; python -u build.py
@@ -398,3 +369,14 @@
   验证:临时从战斗启动 3 秒,stderr 空,进程未崩。入口已改回主菜单并重链。
 记录(路线选择上下滚动,已完成):
   层距由 42 改为 108,一屏大约六层,其余上下滚。滚轮、方向键、右键拖动或右侧滑条。图例和保存不动。入口已改回主菜单。
+记录(路线事件整备,已完成):
+  点还能走的事件格进入场景「整备」,确认后才落子并回到路线选择。返回或 Esc 不落子。
+  站位与携带分开。四个友方在输出/辅助/主/防御间互换,位置加成跟位置走。
+  每人携带:姿态 4、战斗技巧 8、技巧所带技能 4、自选技能 8、道具 12、心得 6,装备为武器/护甲/饰品各 1。
+  姿态、战斗技巧、技能从规则名单点选。道具、心得、装备规则文件是空对象,不编占位名。
+  面板技巧数值不进这个界面。战斗这轮仍读规则文件。
+  确认写入 json/savadata/party.json;从事件进入时同时改 progress 脚步。新游戏会清掉这份携带。
+  图例「事件」改为「整备」。验证:三场景编译通过,开窗能看到四站位、七个分页和确认。入口已改回主菜单。
+  版面曾误收在左侧。已按 1600 画布铺开:返回在左,确认在右,四张站位卡横贯,名单贴右缘。
+  技巧所带、自选是洛莳误造的分页名,已删。技能仍是一页,十二格都归当前角色。
+  人数不写死。没有携带存档时只放入进度里选中的角色,位置可以空。四个位置不是四个人。

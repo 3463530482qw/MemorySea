@@ -1,4 +1,8 @@
 void Role::private_write_progress() {
+    std::error_code error;
+    std::filesystem::remove("json/savadata/party.json", error);
+    error.clear();
+    std::filesystem::remove("json/savadata/prepare_enter.json", error);
     std::string body;
     body.reserve(256);
     body += "{\n    \"role\": ";
