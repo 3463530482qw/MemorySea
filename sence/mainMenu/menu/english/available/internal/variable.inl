@@ -24,3 +24,8 @@ float record_left{560.0f};
 float record_right{1040.0f};
 float record_bottom{220.0f};
 float record_top{500.0f};
+static constexpr int record_map_width = 7;
+static constexpr int record_map_height = 15;
+static constexpr int record_edge_cap = 7;
+static constexpr int record_trail_cap = 16;
+int record_stage{1};

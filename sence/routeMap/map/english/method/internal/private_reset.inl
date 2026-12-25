@@ -1,4 +1,4 @@
-void Route::private_reset() {
+void Route_make::private_reset() {
     here_row = -1;
     here_col = -1;
     here_boss = false;

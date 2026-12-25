@@ -23,23 +23,7 @@
     回绕时 >= 会失效);dispatch 收敛为私有 dispatch_locked,锁内自增并返回代际,由 run() 把返回值
     交给 wait_update/wait_draw,不再锁外读 current_gen。
   - 唤醒统一 notify_all,删掉 notify_one 分支。
-  验证:
-  - 探针 D:\Luos\.vscode\probe_thread.cpp:200 轮 清空→压 8 更新/6 绘制→运行,计数 update=1600
-    draw=1200,退出码 0。
-  - 并发压测:另一线程不停 pack+run+clear 的同时主线程跑 40 轮;普通构建 10/10 通过,ASan 构建
-    5/5 通过(既覆盖"边跑边改任务池",也覆盖 clear 的屏障)。
-  - main.cpp 用项目原参数编译通过;工作区内链接出 MemorySea.exe,放 build 目录跑 10s,stderr 干净、
-    帧循环正常(手动结束)。
-  - 旧代码的崩溃未能动态复现:竞态窗口只有几条指令宽,可用载荷下打不中;以代码路径论证 + 修复后
-    压测/实跑通过为准。
-  直接编译库的 include(复现探针用):
-    -ID:\MemorySea -ID:\Luos -ID:\mingw64\include
-    -ID:\mingw64\SDL3-3.4.8\x86_64-w64-mingw32\include -ID:\mingw64\SDL3-3.4.8\x86_64-w64-mingw32\include\SDL3
-    -ID:\mingw64\simdjson-4.6.7\simdjson-4.6.7\singleheader -ID:\mingw64\stb-master\stb-master
-    -ID:\mingw64\spine-runtimes-4.3\spine-sdl\src -ID:\mingw64\spine-runtimes-4.3\spine-cpp\include -IC:\vulkan\Include
-    链接:-LD:\mingw64\SDL3-3.4.8\x86_64-w64-mingw32\lib -LC:\vulkan\Lib -lSDL3 -lvulkan-1 -lwinmm
-    注意:单头 simdjson 在本项目里不带实现宏,探针须另编一份 simdjson 实现再链接(wiall.hpp 不定义
-    SIMDJSON_IMPLEMENTATION,单 TU 内自己定义会与头内定义冲突)。
+  验证:探针 200 轮与并发压测通过;main.cpp 编译并跑 10s 无 stderr。
   待办(未改):D:\MemorySea\youklx\thread 是同名旧副本,不参与构建(vmode.inl 的 线程 来自 luos),
     内含同源竞态;删除或同步请阁下定。
 
@@ -379,4 +363,30 @@
   背景点击进不了这套输入(鼠标走系统按键状态),走格子要阁下自己点。
   预览时曾把初始场景临时改成 pixelDungeon,看完已改回「主菜单」并重链。预览窗口已关。
 
+记录(场景切换字体乱码修复,已完成):
+  症状:角色选择与路线图往返后文字偶发串成另一场景的字(如「返回」变成「选择」)。
+  根因:文字纹理键用图集像素地址+宽高+版本;Font 随场景销毁后新图集复用同地址,宽高/版本又恰同,
+    命中的却是 Vulkan_texture 旧槽位,新 UV 采样旧字形图。
+  修法:Atlas_info 增加 identity,新建/扩展重建图集时签发;Text 把 identity 写进 texture_pixels。
+    next_texture_identity 的高位取计数器地址的模块号,低位取本模块序号(各 DLL 静态计数不共享)。
+    Vulkan_texture::finish_frame 提交后回收本帧未用到的新 image: 槽位,避免身份唯一后旧纹理一直累积。
+  验证:临时自动切换 角色选择↔路线图 往返;修前 2.5s 即混字,修后 55s 文字正常。
+    主菜单→角色选择→pixelDungeon 自动切换也正常;临时钩子已撤掉,恢复原场景源码重新 build 成功。
+    最终默认启动主菜单冒烟正常,窗口已关。修复前截图:D:\Luos\work\font_switch_before.webp
 
+记录(路线生成与路线存档,已完成):
+  新场景「路线生成」:sence/routeMap,类 Route_make,不进 Gnik_luos。导出函数名必须是「路线生成」。
+  json/main.json -> dll/routeMap/routeMap.dll。字体只写在 json/routeMap/make.json。
+  角色选择「前进」先写 json/savadata/progress.json(角色、难度、三条特性、第1大关、空路径),再跳到路线生成。每次新游戏覆盖旧进度。
+  生成沿用 7 列 15 层、6 条游走。夜海画面「正在铺第 n/5 关」,每张约 0.45 秒,写入 json/routeMap/1.json…5.json 后自动进 pixelDungeon 并读第 1 关。
+  路线选择不再自己随机生图。无进度读第 1 关;有进度读存档里的大关与脚步。左上角改为「保存」,写入同一份进度并留下,短暂显示「已保存」。Esc 不做事。这轮不换关。
+  进度目录按原文用 savadata。运行目录是 build/,落盘在 build/json/。
+  验证:三场景 DLL 编译通过;导出表有「路线生成」。临时从路线生成启动,8 秒写出 5 张互不相同的图(节点 48–64,房间种类 1–6 齐全),stderr 空,进程未崩。入口已改回主菜单并重链。
+
+记录(主菜单记录页续上存档,已完成):
+  点「记录」或回车:读 json/savadata/progress.json,再核对应 json/routeMap/N.json。
+  角色、难度、三条特性、大关、当前位置和脚步都在且彼此对得上,直接切到 pixelDungeon。
+  那边原有读档把大关和脚步还原。缺文件、读失败、越界或对不上,只开浮层「尚无记录」,不跳。
+  浮层开着时,点面板内或回车会再判一次。点外侧或 Esc 仍只关闭。
+  「开始」仍进角色选择;前进会覆盖这份进度。
+  验证:mainMenu.dll 编译通过。当前存档(角色二、普通、第1大关、第5层、脚步 5 步)与 1.json 判定可续。

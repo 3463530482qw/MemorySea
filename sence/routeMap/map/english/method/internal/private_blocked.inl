@@ -1,4 +1,4 @@
-bool Route::private_blocked(int row, int col, int kind) const {
+bool Route_make::private_blocked(int row, int col, int kind) const {
     if (row <= 4 && (kind == kind_rest || kind == kind_elite)) {
         return true;
     }

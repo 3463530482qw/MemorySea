@@ -8,5 +8,6 @@ void Route::load() {
     font_face.load(std::string(path));
     canvas_w = static_cast<float>(窗口.logic_width);
     canvas_h = static_cast<float>(窗口.logic_height);
-    private_generate();
+    private_read_progress();
+    private_read_map();
 }

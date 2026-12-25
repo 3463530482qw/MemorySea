@@ -1,6 +1,6 @@
 void Route::private_apply(int pick) {
     if (pick == 1) {
-        场景.目标场景 = "角色选择";
+        private_write_progress();
         return;
     }
     if (pick == 2) {

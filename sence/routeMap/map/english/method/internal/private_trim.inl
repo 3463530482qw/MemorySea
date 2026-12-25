@@ -1,4 +1,4 @@
-void Route::private_trim() {
+void Route_make::private_trim() {
     bool seen[map_width]{};
     for (int col = 0; col < map_width; col++) {
         int write = 0;

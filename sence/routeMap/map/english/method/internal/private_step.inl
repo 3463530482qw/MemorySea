@@ -1,4 +1,4 @@
-int Route::private_step(int col, int row) {
+int Route_make::private_step(int col, int row) {
     if (row + 1 >= map_height) {
         return -1;
     }

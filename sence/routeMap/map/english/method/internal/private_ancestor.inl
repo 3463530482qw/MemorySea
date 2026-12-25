@@ -1,4 +1,4 @@
-int Route::private_ancestor(int row, int col_a, int col_b, int max_depth) {
+int Route_make::private_ancestor(int row, int col_a, int col_b, int max_depth) {
     if (col_a == col_b || row < 0) {
         return -1;
     }

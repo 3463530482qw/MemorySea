@@ -4,7 +4,8 @@ void Role::private_apply(int pick) {
         return;
     }
     if (pick == 4) {
-        场景.目标场景 = "pixelDungeon";
+        private_write_progress();
+        场景.目标场景 = "路线生成";
         return;
     }
     if (pick == 2) {

@@ -4,6 +4,10 @@ void Menu::private_activate() {
         return;
     }
     if (index == 1) {
+        if (private_record_ready()) {
+            场景.目标场景 = "pixelDungeon";
+            return;
+        }
         record_open = true;
         return;
     }

@@ -1,4 +1,4 @@
-void Route::private_layout() {
+void Route_make::private_layout() {
     boss_px = column_x0 + 3.0f * column_span;
     boss_py = row_y0 + static_cast<float>(map_height) * row_span;
     for (int row = 0; row < map_height; row++) {

@@ -1,4 +1,4 @@
-void Route::private_assign() {
+void Route_make::private_assign() {
     int budget = 0;
     for (int row = 0; row < map_height; row++) {
         if (row == map_height - 2) {

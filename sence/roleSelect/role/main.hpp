@@ -22,6 +22,8 @@ using 角色 = Role;
 #include "english/method/internal/private_diamond.inl"
 #include "english/method/internal/private_chevron.inl"
 #include "english/method/internal/private_pick.inl"
+#include "english/method/internal/private_write_text.inl"
+#include "english/method/internal/private_write_progress.inl"
 #include "english/method/internal/private_apply.inl"
 #include "english/method/internal/private_mark_hot.inl"
 #include "english/method/internal/private_paint.inl"

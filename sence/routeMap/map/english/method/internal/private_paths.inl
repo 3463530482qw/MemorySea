@@ -1,4 +1,4 @@
-void Route::private_paths() {
+void Route_make::private_paths() {
     int row_end = map_width - 1;
     int first_start = -1;
     for (int i = 0; i < path_density; i++) {

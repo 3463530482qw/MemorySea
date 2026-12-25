@@ -1,4 +1,4 @@
-float Route::private_jitter(int row, int col, int axis, float span) const {
+float Route_make::private_jitter(int row, int col, int axis, float span) const {
     uint32_t n = static_cast<uint32_t>(rng_seed) ^ static_cast<uint32_t>(row * 131 + col * 17 + axis * 91 + 1);
     n ^= n << 13;
     n ^= n >> 17;

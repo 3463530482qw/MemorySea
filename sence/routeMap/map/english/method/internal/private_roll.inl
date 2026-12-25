@@ -1,4 +1,4 @@
-int Route::private_roll(int min_value, int max_value) {
+int Route_make::private_roll(int min_value, int max_value) {
     rng_state ^= rng_state << 13;
     rng_state ^= rng_state >> 7;
     rng_state ^= rng_state << 17;

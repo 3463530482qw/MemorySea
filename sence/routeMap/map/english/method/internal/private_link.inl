@@ -1,4 +1,4 @@
-void Route::private_link(int row, int col, int next_row, int next_col) {
+void Route_make::private_link(int row, int col, int next_row, int next_col) {
     if (row < 0 || next_row < 0 || row >= map_height || next_row >= map_height) {
         return;
     }

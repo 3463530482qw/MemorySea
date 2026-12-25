@@ -1,4 +1,4 @@
-void Route::private_walk(int start_col) {
+void Route_make::private_walk(int start_col) {
     int col = start_col;
     int row = 0;
     while (row + 1 < map_height) {

@@ -1,5 +1,4 @@
-void Route::private_generate() {
-    uint64_t seed = static_cast<uint64_t>(std::chrono::steady_clock::now().time_since_epoch().count());
+void Route_make::private_generate(uint64_t seed) {
     if (seed == 0) {
         seed = 1;
     }
