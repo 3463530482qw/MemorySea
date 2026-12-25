@@ -1,0 +1,22 @@
+{
+    "output": {
+        "name": "输出位",
+        "bonus": "攻击",
+        "value": 12
+    },
+    "support": {
+        "name": "辅助位",
+        "bonus": "治疗",
+        "value": 8
+    },
+    "main": {
+        "name": "主位",
+        "bonus": "速度",
+        "value": 6
+    },
+    "defense": {
+        "name": "防御位",
+        "bonus": "防御",
+        "value": 10
+    }
+}

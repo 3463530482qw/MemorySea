@@ -1,0 +1,26 @@
+{
+    "feng_listen": {
+        "name": "听潮"
+    },
+    "lan_read": {
+        "name": "看澜"
+    },
+    "yi_recall": {
+        "name": "拾忆"
+    },
+    "yuan_read": {
+        "name": "量垣"
+    },
+    "shi_smell": {
+        "name": "嗅蚀"
+    },
+    "wu_listen": {
+        "name": "听雾"
+    },
+    "abyss_gauge": {
+        "name": "测渊"
+    },
+    "ke_tap": {
+        "name": "敲壳"
+    }
+}

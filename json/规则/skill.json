@@ -1,0 +1,242 @@
+{
+    "feng_tide_split": {
+        "name": "裂潮",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "feng_tide_press": {
+        "name": "压潮",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "feng_tide_break": {
+        "name": "断潮",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "feng_reef_cling": {
+        "name": "贴礁",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "feng_reef_ram": {
+        "name": "撞礁",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "feng_reef_shave": {
+        "name": "削礁",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "lan_calm_soothe": {
+        "name": "抚浪",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "lan_calm_send": {
+        "name": "送潮",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "lan_calm_back": {
+        "name": "回澜",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "lan_guide_draw": {
+        "name": "引潮",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "lan_guide_part": {
+        "name": "分澜",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "lan_guide_hold": {
+        "name": "定澜",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "yi_mark_note": {
+        "name": "记伤",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "yi_mark_chase": {
+        "name": "追忆",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "yi_mark_tap": {
+        "name": "点忆",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "yi_sink_stab": {
+        "name": "沉刺",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "yi_sink_old": {
+        "name": "旧伤",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "yi_sink_seal": {
+        "name": "封忆",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "yuan_wall_hit": {
+        "name": "壁击",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "yuan_wall_brace": {
+        "name": "顶垣",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "yuan_wall_smash": {
+        "name": "砸壁",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "yuan_shield_press": {
+        "name": "盾压",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "yuan_shield_ram": {
+        "name": "盾撞",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "yuan_shield_cut": {
+        "name": "盾切",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "shi_bite_gnaw": {
+        "name": "咬蚀",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "shi_bite_tear": {
+        "name": "撕蚀",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "shi_bite_devour": {
+        "name": "噬蚀",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "shi_rot_stab": {
+        "name": "腐刺",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "shi_rot_bone": {
+        "name": "蚀骨",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "shi_rot_hit": {
+        "name": "烂击",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "wu_cover_stab": {
+        "name": "雾刺",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "wu_cover_slash": {
+        "name": "遮斩",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "wu_cover_smother": {
+        "name": "闷击",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "wu_scatter_stab": {
+        "name": "散刺",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "wu_scatter_cut": {
+        "name": "雾切",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "wu_scatter_wash": {
+        "name": "漫击",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "abyss_sink_stab": {
+        "name": "渊刺",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "abyss_sink_hit": {
+        "name": "沉击",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "abyss_sink_drag": {
+        "name": "拖渊",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "abyss_surge_slash": {
+        "name": "涌斩",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "abyss_surge_slap": {
+        "name": "拍渊",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "abyss_surge_swallow": {
+        "name": "吞渊",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "ke_shut_ram": {
+        "name": "壳撞",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "ke_shut_press": {
+        "name": "壳压",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "ke_shut_smash": {
+        "name": "壳砸",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "ke_open_stab": {
+        "name": "壳刺",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "ke_open_cut": {
+        "name": "壳切",
+        "penalty": 0,
+        "penalty_cap": 100
+    },
+    "ke_open_sweep": {
+        "name": "壳扫",
+        "penalty": 0,
+        "penalty_cap": 100
+    }
+}

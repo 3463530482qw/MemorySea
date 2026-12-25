@@ -1,0 +1,16 @@
+{
+    "attack": { "name": "攻击力", "kind": "int", "start": "none" },
+    "defense": { "name": "防御力", "kind": "int", "start": "none" },
+    "hp": { "name": "血量", "kind": "cap", "start": "full" },
+    "mp": { "name": "蓝量", "kind": "cap", "start": "full" },
+    "speed": { "name": "速度", "kind": "int", "start": "none" },
+    "decision": { "name": "决策值", "kind": "int", "start": "none" },
+    "crit_rate": { "name": "暴击率", "kind": "percent", "start": "none" },
+    "crit_damage": { "name": "暴击伤害", "kind": "percent", "start": "none" },
+    "element_mastery": { "name": "元素精通", "kind": "int", "start": "none" },
+    "element_control": { "name": "元素掌控", "kind": "int", "start": "none" },
+    "imbalance": { "name": "失衡值", "kind": "cap", "start": "empty" },
+    "element_gauge": { "name": "元素累计值", "kind": "cap", "start": "empty" },
+    "luck": { "name": "幸运", "kind": "percent", "start": "none" },
+    "technique": { "name": "技巧", "kind": "int", "start": "none" }
+}
