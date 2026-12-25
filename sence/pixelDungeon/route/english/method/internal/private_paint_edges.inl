@@ -28,7 +28,14 @@ void Route::private_paint_edges() {
                     blue = gold_blue;
                     alpha = 0.95f;
                 }
-                private_line(node_px[row][col], node_py[row][col], node_px[next_row][next_col], node_py[next_row][next_col], 0.55f, red, green, blue, alpha);
+                float x0 = node_px[row][col];
+                float y0 = private_screen_y(node_py[row][col]);
+                float x1 = node_px[next_row][next_col];
+                float y1 = private_screen_y(node_py[next_row][next_col]);
+                if (!private_clip_line(x0, y0, x1, y1)) {
+                    continue;
+                }
+                private_line(x0, y0, x1, y1, 0.55f, red, green, blue, alpha);
             }
         }
     }
@@ -55,6 +62,13 @@ void Route::private_paint_edges() {
             blue = gold_blue;
             alpha = 0.95f;
         }
-        private_line(node_px[last][col], node_py[last][col], boss_px, boss_py, 0.55f, red, green, blue, alpha);
+        float x0 = node_px[last][col];
+        float y0 = private_screen_y(node_py[last][col]);
+        float x1 = boss_px;
+        float y1 = private_screen_y(boss_py);
+        if (!private_clip_line(x0, y0, x1, y1)) {
+            continue;
+        }
+        private_line(x0, y0, x1, y1, 0.55f, red, green, blue, alpha);
     }
 }

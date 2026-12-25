@@ -15,7 +15,15 @@ void private_label(float x, float top, float size, float line, const char* value
 void private_line(float x0, float y0, float x1, float y1, float z, uint8_t red, uint8_t green, uint8_t blue, float alpha);
 void private_block(float center_x, float center_y, float half, float z, uint8_t red, uint8_t green, uint8_t blue, float alpha);
 void private_ring(float center_x, float center_y, float half, float z, uint8_t red, uint8_t green, uint8_t blue, float alpha);
+void private_place_view();
+float private_screen_y(float virtual_y) const;
+void private_clamp_scroll();
+void private_thumb();
+void private_scroll(bool click);
+bool private_clip_line(float& x0, float& y0, float& x1, float& y1) const;
 void private_paint_sea();
+void private_paint_well();
+void private_paint_bar();
 void private_paint_back();
 void private_paint_edges();
 void private_paint_nodes();

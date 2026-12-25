@@ -2,6 +2,9 @@ int Route::private_pick(float x, float y) const {
     if (private_inside(x, y, back_left, back_bottom, back_right, back_top)) {
         return 1;
     }
+    if (!private_inside(x, y, view_left, view_bottom, bar_left, view_top)) {
+        return 0;
+    }
     int best = 0;
     float best_d = 1.0e9f;
     bool best_can = false;
@@ -11,15 +14,17 @@ int Route::private_pick(float x, float y) const {
                 continue;
             }
             float half = node_half + hit_pad;
-            float left = node_px[row][col] - half;
-            float right = node_px[row][col] + half;
-            float bottom = node_py[row][col] - half;
-            float top = node_py[row][col] + half;
+            float cx = node_px[row][col];
+            float cy = private_screen_y(node_py[row][col]);
+            float left = cx - half;
+            float right = cx + half;
+            float bottom = cy - half;
+            float top = cy + half;
             if (!private_inside(x, y, left, bottom, right, top)) {
                 continue;
             }
-            float dx = x - node_px[row][col];
-            float dy = y - node_py[row][col];
+            float dx = x - cx;
+            float dy = y - cy;
             float distance = dx * dx + dy * dy;
             bool can = private_can(row, col);
             if ((can && !best_can) || (can == best_can && distance < best_d)) {
@@ -29,13 +34,14 @@ int Route::private_pick(float x, float y) const {
             }
         }
     }
+    float boss_y = private_screen_y(boss_py);
     float boss_left = boss_px - boss_half - hit_pad;
     float boss_right = boss_px + boss_half + hit_pad;
-    float boss_bottom = boss_py - boss_half - hit_pad;
-    float boss_top = boss_py + boss_half + hit_pad;
+    float boss_bottom = boss_y - boss_half - hit_pad;
+    float boss_top = boss_y + boss_half + hit_pad;
     if (private_inside(x, y, boss_left, boss_bottom, boss_right, boss_top)) {
         float dx = x - boss_px;
-        float dy = y - boss_py;
+        float dy = y - boss_y;
         float distance = dx * dx + dy * dy;
         bool can = private_can(map_height, 0);
         if ((can && !best_can) || (can == best_can && distance < best_d)) {

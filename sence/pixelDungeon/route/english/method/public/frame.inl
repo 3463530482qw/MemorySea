@@ -3,7 +3,8 @@ void Route::frame(float frame_x, float frame_y, bool click, bool, float frame_se
     pointer_y = frame_y;
     seconds = frame_seconds;
     pulse = frame_pulse;
-    if (click) {
+    private_scroll(click);
+    if (click && !bar_drag) {
         private_apply(private_pick(pointer_x, pointer_y));
     }
     private_paint();

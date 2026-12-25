@@ -5,7 +5,7 @@ void Route::private_paint_side() {
     if (stage_index >= 1 && stage_index <= 5) {
         title = stage_name[stage_index];
     }
-    private_label(boss_px, 862.0f, 28.0f, 0.0f, title, "center", ink_red, ink_green, ink_blue, 0.94f, 1.0f);
+    private_label(title_x, 862.0f, 28.0f, 0.0f, title, "center", ink_red, ink_green, ink_blue, 0.94f, 1.0f);
     private_label(side_left + 28.0f, side_top - 36.0f, 20.0f, 0.0f, "图例", "left", gold_red, gold_green, gold_blue, 0.9f, 1.0f);
     for (int kind = 1; kind <= 6; kind++) {
         float cy = side_top - 78.0f - static_cast<float>(kind - 1) * 42.0f;
@@ -23,5 +23,5 @@ void Route::private_paint_side() {
     }
     private_label(side_left + 28.0f, side_bottom + 92.0f, 18.0f, 0.0f, "当前", "left", dim_red, dim_green, dim_blue, 0.72f, 1.0f);
     private_label(side_left + 28.0f, side_bottom + 60.0f, 22.0f, 0.0f, state, "left", gold_red, gold_green, gold_blue, 0.95f, 1.0f);
-    private_label(boss_px, 52.0f, 16.0f, 0.0f, "点击亮起的色块前进    不可回头    左上角保存", "center", ink_red, ink_green, ink_blue, 0.78f, 1.0f);
+    private_label(title_x, 52.0f, 16.0f, 0.0f, "滚轮、方向键或右键拖动上下看    点击色块前进    左上角保存", "center", ink_red, ink_green, ink_blue, 0.78f, 1.0f);
 }
