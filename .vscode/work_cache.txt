@@ -376,3 +376,11 @@
     private_read_hold 先顶层stance,没有再读carry.stance(旧feng的carry无stance);仅读14基础项,7乘区未参与计算。
   验证: 敌人顶层键序/字段与role_0一致, 2x21 int; battle DLL重建; 战斗启动回到既有 stance not held role_0_stand;
     入口恢复主菜单并重链; build/enemy/abyss.json已同步。
+记录(技能规则补范围倍率buff时长,已完成):
+  源唯一 skill/abyss_sink_drag.json: placeholder:true; penalty/penalty_cap不变;
+    range:1(格), target:"opposite", damage_rate:1, hit_rate:100, element_rate:1;
+    buff:[{name:"占位",placeholder:true,attribute:{speed:-2},duration:2}]。全为占位值,属性复用正式键speed。
+  battle: Skill_row 增 range/damage_rate/hit_rate/element_rate; 新增 Skill_buff{attribute(Stance_change列表),duration};
+    private_read_skill 读这些字段和buff[]; 旧运行副本技能缺range/duration按默认,buff[]空可读。
+  验证: JSON parse; battle DLL编译; 临时战斗启动读入新技能字段后仍停既有 hold role_0_stand; 入口恢复主菜单重链。
+  build skill/abyss_sink_drag.json 已同步。

@@ -33,6 +33,49 @@ void Battle::private_read_skill() {
         row.name = private_text(body, "name", "Battle::private_read_skill");
         row.penalty = penalty;
         row.penalty_cap = cap;
+        int64_t number = 0;
+        if (!body.at_key("range").get_int64().get(number)) {
+            row.range = static_cast<int>(number);
+        }
+        if (!body.at_key("damage_rate").get_int64().get(number)) {
+            row.damage_rate = static_cast<int>(number);
+        }
+        if (!body.at_key("hit_rate").get_int64().get(number)) {
+            row.hit_rate = static_cast<int>(number);
+        }
+        if (!body.at_key("element_rate").get_int64().get(number)) {
+            row.element_rate = static_cast<int>(number);
+        }
+        simdjson::dom::array buffs;
+        if (!body.at_key("buff").get_array().get(buffs)) {
+            for (simdjson::dom::element item : buffs) {
+                Skill_buff buff;
+                buff.duration = private_number(item, "duration", "Battle::private_read_skill");
+                simdjson::dom::object attribute;
+                if (item.at_key("attribute").get_object().get(attribute)) {
+                    throw std::runtime_error("Battle::private_read_skill => buff attribute missing: " + key);
+                }
+                for (auto pair : attribute) {
+                    std::string stat_key(pair.key);
+                    if (private_find_stat(stat_key.c_str()) < 0) {
+                        throw std::runtime_error("Battle::private_read_skill => unknown buff attribute: " + stat_key);
+                    }
+                    int64_t as_int = 0;
+                    double as_double = 0.0;
+                    Stance_change change;
+                    change.key = stat_key;
+                    if (!pair.value.get_int64().get(as_int)) {
+                        change.value = static_cast<int>(as_int);
+                    } else if (!pair.value.get_double().get(as_double)) {
+                        change.value = static_cast<int>(as_double);
+                    } else {
+                        throw std::runtime_error("Battle::private_read_skill => buff attribute not a number: " + stat_key);
+                    }
+                    buff.attribute.push_back(change);
+                }
+                row.buff.push_back(buff);
+            }
+        }
         skill_row.push_back(row);
     }
     if (skill_row.empty()) {
