@@ -17,7 +17,6 @@ using 战局 = Battle;
 #include "english/method/public/frame.inl"
 #include "english/method/internal/private_number.inl"
 #include "english/method/internal/private_find_stat.inl"
-#include "english/method/internal/private_read_attribute.inl"
 #include "english/method/internal/private_read_stat.inl"
 #include "english/method/internal/private_read_buff.inl"
 #include "english/method/internal/private_text.inl"

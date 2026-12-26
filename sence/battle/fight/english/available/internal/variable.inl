@@ -12,7 +12,7 @@ const char* side_title[2]{"友方", "敌方"};
 const char* moment_title[4]{"开场", "回合开始", "回合内", "回合结束"};
 const char* beat_digit[6]{"1", "2", "3", "4", "5", "6"};
 const char* slot_title[4]{"输出位", "辅助位", "主位", "防御位"};
-std::string stat_label[stat_field_count]{};
+const char* stat_label[stat_field_count]{"攻击力", "防御力", "血量", "蓝量", "速度", "决策值", "暴击率", "暴击伤害", "元素精通", "元素掌控", "失衡值", "元素累计值", "幸运", "技巧"};
 std::vector<Stance_change> buff_change[4];
 std::string unit_name[2][4]{};
 int unit_speed[2][4]{};

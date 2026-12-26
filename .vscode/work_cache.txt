@@ -367,7 +367,7 @@
   更正: 洛莳曾把旧位置文案 攻击/治疗/速度/防御 当属性名写进 buff,它们不是正式属性键,
     治疗在14项里根本不存在。那是旧运行副本里的占位文案,未经核对就写成规则,已撤下。
     现在只允许代码 stat_field 的14个正式键; private_read_buff 校验 private_find_stat,未知键抛错;
-    显示名取 attribute 规则的 name。support 暂为空对象{}; 12/6/10 仍是旧占位值,未定稿。
+    显示名改取代码常量 stat_label。support 暂为空对象{}; 12/6/10 仍是旧占位值,未定稿。
   验证: battle DLL 重建通过; 临时战斗启动已读入有效键和空 support,随后停在既有
     private_read_hold => stance not held: role_0_stand(旧数据不一致,与本次无关);
     主菜单入口已恢复并重链。build 的 buff/position.json 已与源同步。
@@ -390,3 +390,8 @@
     element_damage_resistance 元素伤害抗性; element_resistance 元素抗性。
   数值为占位; 每角色两套模板的21项全部不同。只改三份角色JSON,未新增attribute规则文件、未改代码。
   验证: 3角色x2模板x21字段均为int; build三角色副本已同步; attribute对象仍非空,选角读取不受影响。
+记录(撤销attribute规则目录,已完成):
+  源目录只剩 attack.json, 角色模板数值不经它生成或校验, 只被战斗用来核对14键并取显示名, 是冗余。
+  删除源与build的整个 json/rule/attribute; 删除 Battle::private_read_attribute 及其声明/include/load调用。
+  战斗显示名改代码常量 stat_label[14](顺序同 stat_field); buff/姿态校验仍用 stat_field/private_find_stat。
+  验证: battle DLL重建通过; 临时战斗启动已越过被删读取,仍停在既有 hold stance not held; 入口恢复主菜单重链。

@@ -1,6 +1,5 @@
 int private_number(simdjson::dom::element item, const char* key, const char* where);
 int private_find_stat(const char* key);
-void private_read_attribute();
 void private_read_stat(Unit_stat& stat, simdjson::dom::element item);
 void private_read_buff();
 std::string private_text(simdjson::dom::element item, const char* key, const char* where);

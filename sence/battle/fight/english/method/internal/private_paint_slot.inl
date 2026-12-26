@@ -27,7 +27,7 @@ void Battle::private_paint_slot(int side, int slot) {
     float bonus_top = 276.0f;
     for (const Stance_change& change : buff_change[slot]) {
         int stat = private_find_stat(change.key.c_str());
-        std::string line = stat_label[stat] + (change.value >= 0 ? " +" : " ") + std::to_string(change.value);
+        std::string line = std::string(stat_label[stat]) + (change.value >= 0 ? " +" : " ") + std::to_string(change.value);
         private_label(cx, bonus_top, 16.0f, line, "center", slot_red[slot], slot_green[slot], slot_blue[slot], 0.92f);
         bonus_top -= 22.0f;
     }
