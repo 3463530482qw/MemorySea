@@ -371,3 +371,16 @@
   验证: battle DLL 重建通过; 临时战斗启动已读入有效键和空 support,随后停在既有
     private_read_hold => stance not held: role_0_stand(旧数据不一致,与本次无关);
     主菜单入口已恢复并重链。build 的 buff/position.json 已与源同步。
+记录(角色规则:初始模板与自身携带,已完成):
+  三个 role_0/1/2 键名不动,名称/介绍/配色不动,文件顶标 placeholder:true。
+  自身属性写进 trait 两项(特性甲/乙),每项一套完整14项 attribute 初始模板;每角色两套14项值全不同。
+    键=attack/defense/hp/mp/speed/decision/crit_rate/crit_damage/element_mastery/element_control/imbalance/element_gauge/luck/technique。
+    数值是洛莳拟的占位值;没有新起角色名或特性名。
+  carry 全字段: stance/technique/skill_from_technique/skill/item/insight/weapon/armor/trinket。
+    只引用源规则已有的 abyss_sink/abyss_gauge/abyss_sink_drag,其余空;未搬旧build角色数据、未新起规则名。
+  roleSelect: private_read_role 读 trait[].name,并检查 attribute 对象存在;仍只保存 trait 下标。
+  prepare: 新增 private_read_owned_list/private_read_owned,在 read_party 前按 progress.role 的 carry
+    建姿态/技巧/技能名单(读 json/rule/<folder>/<key>.json 的 name); private_seed_role 无存档时按 carry 填初始槽。
+  build 三角色副本已同步。验证: roleSelect/prepare DLL 编译通过; 临时角色选择启动7s无stderr;
+    暂移 build party 后整备启动7s无stderr,party 已还原; 入口恢复主菜单并重链。
+  战斗未改: 选中的模板目前只记录在 trait 下标,尚未用于战斗属性计算。

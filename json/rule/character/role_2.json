@@ -1,10 +1,64 @@
 {
     "name": "角色三",
     "intro": "占位介绍。角色三尚未写入。\n第二行仍是占位。",
+    "placeholder": true,
     "trait": [
-        "特性甲",
-        "特性乙"
+        {
+            "name": "特性甲",
+            "attribute": {
+                "attack": 16,
+                "defense": 14,
+                "hp": 105,
+                "mp": 80,
+                "speed": 12,
+                "decision": 2,
+                "crit_rate": 12,
+                "crit_damage": 150,
+                "element_mastery": 25,
+                "element_control": 20,
+                "imbalance": 90,
+                "element_gauge": 120,
+                "luck": 14,
+                "technique": 16
+            }
+        },
+        {
+            "name": "特性乙",
+            "attribute": {
+                "attack": 12,
+                "defense": 18,
+                "hp": 120,
+                "mp": 95,
+                "speed": 10,
+                "decision": 3,
+                "crit_rate": 8,
+                "crit_damage": 140,
+                "element_mastery": 30,
+                "element_control": 24,
+                "imbalance": 110,
+                "element_gauge": 100,
+                "luck": 20,
+                "technique": 22
+            }
+        }
     ],
+    "carry": {
+        "stance": [
+            "abyss_sink"
+        ],
+        "technique": [
+            "abyss_gauge"
+        ],
+        "skill_from_technique": [],
+        "skill": [
+            "abyss_sink_drag"
+        ],
+        "item": [],
+        "insight": [],
+        "weapon": "",
+        "armor": "",
+        "trinket": ""
+    },
     "red": 108,
     "green": 86,
     "blue": 148,

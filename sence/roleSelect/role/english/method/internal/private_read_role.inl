@@ -20,10 +20,14 @@ void Role::private_read_role() {
         }
         int trait = 0;
         for (simdjson::dom::element entry : traits) {
-            if (entry.get_string().get(text) || text.empty()) {
-                throw std::runtime_error("Role::private_read_role => trait text missing: " + key);
+            if (entry.at_key("name").get_string().get(text) || text.empty()) {
+                throw std::runtime_error("Role::private_read_role => trait name missing: " + key);
             }
             trait_name[i][trait] = std::string(text);
+            simdjson::dom::object attribute;
+            if (entry.at_key("attribute").get_object().get(attribute) || attribute.size() == 0) {
+                throw std::runtime_error("Role::private_read_role => trait attribute missing: " + key);
+            }
             trait += 1;
         }
         const char* color_key[6]{"red", "green", "blue", "shade_red", "shade_green", "shade_blue"};

@@ -7,6 +7,8 @@ void private_place(int position);
 void private_paint_party();
 void private_blank_carry(int actor);
 void private_read_slots(simdjson::dom::element item, const char* key, std::string* slot, int count);
+void private_read_owned();
+void private_read_owned_list(simdjson::dom::element carry, const char* key, const char* folder, std::vector<Name_row>& rows);
 void private_read_party();
 void private_fix_position();
 void private_read_enter();

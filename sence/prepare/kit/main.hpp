@@ -27,6 +27,8 @@ using 整备界面 = Prepare;
 #include "english/method/internal/private_fix_position.inl"
 #include "english/method/internal/private_read_enter.inl"
 #include "english/method/internal/private_read_progress.inl"
+#include "english/method/internal/private_read_owned_list.inl"
+#include "english/method/internal/private_read_owned.inl"
 #include "english/method/internal/private_escape.inl"
 #include "english/method/internal/private_write_text.inl"
 #include "english/method/internal/private_join.inl"
