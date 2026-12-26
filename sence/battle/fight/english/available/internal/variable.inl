@@ -40,7 +40,7 @@ float span_open{1.6f};
 float span_begin{1.1f};
 float span_act{0.85f};
 float span_end{1.1f};
-Gnik_luos::Font font_face;
+std::string unit_key[2][4]{};
 float canvas_w{1600.0f};
 float canvas_h{900.0f};
 float seconds{0.0f};

@@ -12,7 +12,7 @@ void Role::private_paint_stage() {
         .corner_rgba(2, role_shade_red[slot], role_shade_green[slot], role_shade_blue[slot], 1.0f)
         .corner_rgba(3, role_shade_red[slot], role_shade_green[slot], role_shade_blue[slot], 1.0f);
     private_fill(portrait_left, portrait_bottom, portrait_right, portrait_bottom + 28.0f, 0.7f, 8, 10, 14, 0.32f);
-    private_label(mid_x, portrait_bottom - 36.0f, 22.0f, 0.0f, role_name[slot], "center", ink_red, ink_green, ink_blue, 0.92f, 2.0f);
+    private_label(mid_x, portrait_bottom - 36.0f, 22.0f, 0.0f, role_name[slot].c_str(), "center", ink_red, ink_green, ink_blue, 0.92f, 2.0f);
     private_paint_arrow(arrow_left_x, 1.0f, hot_arrow < 0);
     private_paint_arrow(arrow_right_x, -1.0f, hot_arrow > 0);
     private_paint_dots(mid_x);

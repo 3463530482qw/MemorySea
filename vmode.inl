@@ -13,3 +13,4 @@ API Gnik_luos::运行 运行;
 API Gnik_luos::火山 火山;
 API Gnik_luos::窗口 窗口;
 API Gnik_luos::图片 图片;
+API Gnik_luos::字体 字体;

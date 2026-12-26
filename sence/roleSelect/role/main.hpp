@@ -14,6 +14,7 @@ class Role {
 };
 using 角色 = Role;
 #include "main.inl"
+#include "english/method/internal/private_read_role.inl"
 #include "english/method/public/load.inl"
 #include "english/method/public/frame.inl"
 #include "english/method/internal/private_fill.inl"

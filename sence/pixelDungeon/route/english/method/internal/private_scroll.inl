@@ -10,11 +10,6 @@ void Route::private_scroll(bool click) {
     if (窗口.key.hold(Gnik_luos::yk_down)) {
         scroll_y -= dt * 480.0f;
     }
-    float wheel = 窗口.mouse.wheel_y;
-    窗口.mouse.wheel_y = 0.0f;
-    if (wheel != 0.0f) {
-        scroll_y += wheel * 96.0f;
-    }
     bool right = 窗口.key.hold(Gnik_luos::yk_rbutton);
     bool in_map = private_inside(pointer_x, pointer_y, view_left, view_bottom, bar_left, view_top);
     if (right && (drag_on || in_map)) {

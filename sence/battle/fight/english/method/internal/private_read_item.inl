@@ -1,19 +1,31 @@
 void Battle::private_read_item() {
-    配置文件.添加("json/规则/item.json", "道具规则");
-    simdjson::dom::element root = 配置文件.获取("道具规则");
-    simdjson::dom::object table;
-    if (root.get_object().get(table)) {
-        throw std::runtime_error("Battle::private_read_item => item is not an object");
-    }
     item_row.clear();
-    for (auto field : table) {
-        std::string key(field.key);
+    std::error_code error;
+    if (!std::filesystem::exists("json/rule/item", error) || error) {
+        return;
+    }
+    std::vector<std::filesystem::path> paths;
+    for (const std::filesystem::directory_entry& entry : std::filesystem::directory_iterator("json/rule/item", error)) {
+        if (error) {
+            throw std::runtime_error("Battle::private_read_item => cannot list items");
+        }
+        if (!entry.is_regular_file() || entry.path().extension() != ".json") {
+            continue;
+        }
+        paths.push_back(entry.path());
+    }
+    std::sort(paths.begin(), paths.end());
+    for (const std::filesystem::path& path : paths) {
+        std::string key = path.stem().string();
         if (key.empty()) {
             throw std::runtime_error("Battle::private_read_item => empty key");
         }
+        std::string doc = std::string("道具") + key;
+        配置文件.添加(path.generic_string(), doc);
+        simdjson::dom::element body = 配置文件.获取(doc);
         Item_row row;
         row.key = key;
-        row.name = private_text(field.value, "name", "Battle::private_read_item");
+        row.name = private_text(body, "name", "Battle::private_read_item");
         item_row.push_back(row);
     }
 }

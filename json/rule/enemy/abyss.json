@@ -1,0 +1,21 @@
+{
+    "name": "渊",
+    "attack": 36,
+    "defense": 24,
+    "hp": 140,
+    "mp": 46,
+    "speed": 13,
+    "decision": 2,
+    "crit_rate": 18,
+    "crit_damage": 145,
+    "element_mastery": 15,
+    "element_control": 14,
+    "imbalance": 110,
+    "element_gauge": 88,
+    "luck": 16,
+    "technique": 17,
+    "stance": [
+        "abyss_sink",
+        "abyss_surge"
+    ]
+}

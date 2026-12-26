@@ -1,21 +1,33 @@
 void Battle::private_read_stance() {
-    配置文件.添加("json/规则/stance.json", "姿态规则");
-    simdjson::dom::element root = 配置文件.获取("姿态规则");
-    simdjson::dom::object table;
-    if (root.get_object().get(table)) {
-        throw std::runtime_error("Battle::private_read_stance => stance is not an object");
+    std::error_code error;
+    if (!std::filesystem::exists("json/rule/stance", error) || error) {
+        throw std::runtime_error("Battle::private_read_stance => stance folder missing");
     }
+    std::vector<std::filesystem::path> paths;
+    for (const std::filesystem::directory_entry& entry : std::filesystem::directory_iterator("json/rule/stance", error)) {
+        if (error) {
+            throw std::runtime_error("Battle::private_read_stance => cannot list stance");
+        }
+        if (!entry.is_regular_file() || entry.path().extension() != ".json") {
+            continue;
+        }
+        paths.push_back(entry.path());
+    }
+    std::sort(paths.begin(), paths.end());
     stance_row.clear();
-    for (auto field : table) {
-        std::string key(field.key);
+    for (const std::filesystem::path& path : paths) {
+        std::string key = path.stem().string();
         if (key.empty() || private_find_stance(key.c_str()) >= 0) {
             throw std::runtime_error("Battle::private_read_stance => duplicate key: " + key);
         }
+        std::string doc = std::string("姿态") + key;
+        配置文件.添加(path.generic_string(), doc);
+        simdjson::dom::element body = 配置文件.获取(doc);
         Stance_row row;
         row.key = key;
-        row.name = private_text(field.value, "name", "Battle::private_read_stance");
+        row.name = private_text(body, "name", "Battle::private_read_stance");
         simdjson::dom::object attr;
-        if (field.value.at_key("attribute").get_object().get(attr)) {
+        if (body.at_key("attribute").get_object().get(attr)) {
             throw std::runtime_error("Battle::private_read_stance => attribute missing: " + key);
         }
         for (auto pair : attr) {
@@ -39,7 +51,7 @@ void Battle::private_read_stance() {
             row.attribute.push_back(change);
         }
         simdjson::dom::array list;
-        if (field.value.at_key("skill").get_array().get(list) || list.size() == 0) {
+        if (body.at_key("skill").get_array().get(list) || list.size() == 0) {
             throw std::runtime_error("Battle::private_read_stance => skill group missing: " + key);
         }
         for (simdjson::dom::element entry : list) {

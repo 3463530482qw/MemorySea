@@ -20,7 +20,6 @@ using 战局 = Battle;
 #include "english/method/internal/private_read_attribute.inl"
 #include "english/method/internal/private_read_stat.inl"
 #include "english/method/internal/private_read_position.inl"
-#include "english/method/internal/private_read_side.inl"
 #include "english/method/internal/private_text.inl"
 #include "english/method/internal/private_find_skill.inl"
 #include "english/method/internal/private_find_stance.inl"

@@ -48,6 +48,16 @@ void Prepare::private_read_party() {
         if (!item.at_key("trinket").get_string().get(text)) {
             actor_row[static_cast<size_t>(actor)].trinket = std::string(text);
         }
+        Actor_row& kept = actor_row[static_cast<size_t>(actor)];
+        private_drop_unowned(kept.stance, stance_cap, stance_row);
+        private_drop_unowned(kept.technique, technique_cap, technique_row);
+        private_drop_unowned(kept.skill_from_technique, skill_from_cap, skill_row);
+        private_drop_unowned(kept.skill, skill_cap, skill_row);
+        private_drop_unowned(kept.item, item_cap, item_row);
+        private_drop_unowned(kept.insight, insight_cap, insight_row);
+        private_drop_unowned(&kept.weapon, 1, gear_row);
+        private_drop_unowned(&kept.armor, 1, gear_row);
+        private_drop_unowned(&kept.trinket, 1, gear_row);
     }
     if (actor_row.empty()) {
         private_seed_role();

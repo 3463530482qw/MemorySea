@@ -16,7 +16,7 @@ void Role::private_paint_trait() {
             trait_top[i] - 14.0f,
             24.0f,
             0.0f,
-            trait_name[slot][i],
+            trait_name[slot][i].c_str(),
             "left",
             chosen ? gold_red : (hot ? ink_red : dim_red),
             chosen ? gold_green : (hot ? ink_green : dim_green),

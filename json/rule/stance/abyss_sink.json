@@ -1,0 +1,9 @@
+{
+    "name": "沉渊",
+    "attribute": {},
+    "skill": [
+        "abyss_sink_stab",
+        "abyss_sink_hit",
+        "abyss_sink_drag"
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "name": "角色三",
+    "intro": "占位介绍。角色三尚未写入。\n第二行仍是占位。",
+    "trait": [
+        "特性甲",
+        "特性乙"
+    ],
+    "red": 108,
+    "green": 86,
+    "blue": 148,
+    "shade_red": 52,
+    "shade_green": 40,
+    "shade_blue": 84
+}

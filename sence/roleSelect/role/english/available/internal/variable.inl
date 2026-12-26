@@ -1,17 +1,9 @@
 int role_count{3};
 int trait_count{2};
 int difficulty_count{3};
-const char* role_name[3]{"角色一", "角色二", "角色三"};
-const char* role_intro[3]{
-    "占位介绍。角色一尚未写入。\n第二行仍是占位。",
-    "占位介绍。角色二尚未写入。\n第二行仍是占位。",
-    "占位介绍。角色三尚未写入。\n第二行仍是占位。"
-};
-const char* trait_name[3][2]{
-    {"特性甲", "特性乙"},
-    {"特性甲", "特性乙"},
-    {"特性甲", "特性乙"}
-};
+std::string role_name[3];
+std::string role_intro[3];
+std::string trait_name[3][2];
 const char* difficulty_name[3]{"简单", "普通", "困难"};
 uint8_t role_red[3]{38, 176, 108};
 uint8_t role_green[3]{108, 118, 86};

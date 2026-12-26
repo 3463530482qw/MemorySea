@@ -35,7 +35,6 @@ uint64_t seen_sign[5]{};
 int made_count{0};
 float hold_at{0.0f};
 float hold_span{0.45f};
-Gnik_luos::Font font_face;
 float canvas_w{1600.0f};
 float canvas_h{900.0f};
 float seconds{0.0f};

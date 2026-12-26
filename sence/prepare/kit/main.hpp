@@ -15,7 +15,7 @@ using 整备界面 = Prepare;
 #include "english/method/public/load.inl"
 #include "english/method/public/frame.inl"
 #include "english/method/internal/private_text.inl"
-#include "english/method/internal/private_read_named.inl"
+#include "english/method/internal/private_drop_unowned.inl"
 #include "english/method/internal/private_read_position.inl"
 #include "english/method/internal/private_seed_role.inl"
 #include "english/method/internal/private_row_box.inl"

@@ -5,6 +5,12 @@ int main() {
         Gnik_luos::initialize();
         {
             配置文件.添加("json/main.json", "初始化配置");
+            simdjson::dom::element boot = 配置文件.获取("初始化配置");
+            std::string_view font_path;
+            if (boot.at_key("font").get_string().get(font_path)) {
+                throw std::runtime_error("main => font path missing");
+            }
+            字体.load(std::string(font_path));
             场景.批量加载(配置文件.获取("初始化配置"), "scene");
             场景.当前场景 = "主菜单";
             场景.目标场景 = 场景.当前场景;

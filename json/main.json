@@ -1,4 +1,5 @@
 {
+    "font": "font/LXGWWenKaiLite-Light.ttf",
 
     "scene": {
         "主菜单": "dll/mainMenu/mainMenu.dll",

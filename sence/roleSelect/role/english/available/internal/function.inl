@@ -4,6 +4,7 @@ bool private_inside(float x, float y, float left, float bottom, float right, flo
 void private_diamond(float x, float y, float half, float z, float alpha);
 void private_chevron(float tip_x, float tip_y, float direction, float arm, bool hot);
 int private_pick(float x, float y) const;
+void private_read_role();
 void private_write_text(const char* path, const std::string& body);
 void private_write_progress();
 void private_apply(int pick);

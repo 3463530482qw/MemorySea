@@ -3,7 +3,6 @@ int private_find_stat(const char* key);
 void private_read_attribute();
 void private_read_stat(Unit_stat& stat, simdjson::dom::element item);
 void private_read_position();
-void private_read_side(int side, simdjson::dom::element side_el);
 std::string private_text(simdjson::dom::element item, const char* key, const char* where);
 int private_find_skill(const char* key);
 int private_find_stance(const char* key);

@@ -30,7 +30,6 @@ int role_index{0};
 int difficulty_index{1};
 int trait_index[3]{0, 0, 0};
 float saved_at{-1.0f};
-Gnik_luos::Font font_face;
 float canvas_w{1600.0f};
 float canvas_h{900.0f};
 float seconds{0.0f};
