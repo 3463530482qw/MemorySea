@@ -37,6 +37,7 @@ void Battle::private_read_attribute() {
         if (body.at_key("start").get_string().get(start) || start != stat_field[index].start) {
             throw std::runtime_error("Battle::private_read_attribute => start mismatch: " + key);
         }
+        stat_label[index] = std::string(name);
     }
     if (count != stat_field_count) {
         throw std::runtime_error("Battle::private_read_attribute => field count mismatch");

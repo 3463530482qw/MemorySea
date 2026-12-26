@@ -239,43 +239,6 @@
   验证:调试构建(校验层全开)—— 冒烟与最大化探针零校验告警、退出 0;发布构建通过;
     main.cpp 编译 + MemorySea.exe 重链 + mainMenu.dll 重建 + 运行 8s 无异常。
 
-记录(窗口构造/析构落地 + 窗口火山接口简化,已完成):
-  阁下两点要求:在 luos/window/main.inl 实现 Window 构造与析构(此前是空文件);
-  简化 窗口.window_vulkan.initialize,参数改为从子类指针变量取、指针在 Window 构造函数回指。
-  落地:
-  - Window_vulkan 新增宿主指针 `Window* host{nullptr};`(放 available/variable.inl,Window
-    构造函数需赋值)。火山仍是借用:`Vulkan* vulkan`。
-  - Window::Window() { window_vulkan.host = this; } —— 尺寸/画布比例/逻辑宽全部由宿主提供。
-  - Window::~Window() { window_vulkan.destroy(); close(); } —— 窗口火山持有的表面/交换链随窗口
-    回收;火山本体归应用(见 vmain),不在此销毁。main.cpp 原先收尾的 destroy + close 两行删除。
-  - initialize 收敛为 `void initialize(Vulkan& vulkan);`,内部 pending_* 取自
-    host->{width,height,aspectratio,logic_width}。
-  - 循环依赖:initialize 实现要读 Window 成员,必须在 Window 完整定义之后引入,故
-    window_vulkan/main.hpp 不再包含 initialize.inl,改由 window/main.hpp 在 `using 窗口 = Window;`
-    之后引入(已附注释)。
-  - Window_vulkan 补回析构实现 english/destructor.inl(清句柄与借用指针)。
-  调用点统一为 `窗口.window_vulkan.initialize(火山);`(main.cpp / 冒烟 / 探针)。
-  验证:调试构建(校验层)冒烟与探针零告警;main.cpp 编译 + MemorySea.exe 重链 + 场景重建 +
-    运行 8s 后手动关窗,进程正常退出、stderr 干净。
-
-坑(重复定义:头文件无保护 + 同级 include,已修):
-  现象:阁下构建时报 12 处 redefinition(Vulkan_debug_info/Vulkan_info/Vulkan/各实现函数)。
-  根因两处叠加:
-  1) 洛莳之前用脚本重写 main.hpp 时把 #pragma once 全弄丢了,而全库本来就没有保护 ——
-     一旦某个头被引两次就必然重定义。
-  2) window_vulkan/main.hpp 里引了 luos/vulkan/main.hpp(window 下的模块去引同级模块)。
-  修法(按阁下要求:不写 #pragma once / #ifndef 保护,靠包含关系保证只引一次):
-  - 删除全库 25 个 main.hpp 上的保护(含洛莳先前加的 #pragma once 与 #ifndef LUOS_*)。
-  - window_vulkan/main.hpp:去掉 luos/vulkan/main.hpp,改为 `class Vulkan;` 前置声明
-    (窗口火山只持有 Vulkan* 借用指针,不需要完整定义)。
-  - window/main.hpp:去掉 #include "luos/vulkan/main.hpp"(同级模块互相 include 是错的方向);
-    initialize 的实现需要完整定义,由顶层 luos/main.hpp 在窗口之前引入火山保证顺序。
-  - 结论口径:依赖能用前置声明就用前置声明;确需完整定义时,由 luos/main.hpp 按
-    火山 → 窗口 的顺序引入,模块内部不再互相 include。
-  验证:MemorySea main.cpp 编译通过;调试构建(校验层)冒烟与探针零告警;
-    MemorySea.exe 重链 + 场景重建 + 运行 8s 后关窗正常、stderr 干净;
-    扫描确认全库已无 #pragma once / #ifndef LUOS_ 保护。
-
 记录(主菜单界面,已完成):
   槽位仍是 json「主菜单」-> dll/mainMenu/mainMenu.dll,导出函数名必须是「主菜单」。
   源在 sence/mainMenu,类 Menu,一函数一文件。字体路径只写在 json/mainMenu/menu.json。
@@ -387,7 +350,7 @@
   道具/心得/装备还没有条目,不建空目录,不编占位名。读取时目录不存在就当空名单。
   谁站哪个位置在 json/savadata/lineup.json,不写进规则。位置 0 到 3 对应输出/辅助/主/防御。
   字体不写进窗口配置。主程序启动时按 font/LXGWWenKaiLite-Light.ttf 加载一次。
-  属性、位置、技能、姿态、技巧已拆成目录,一件一个 json。不再留整包文件。
+  属性、技能、姿态、技巧已拆成目录,一件一个 json。位置规则目录已撤,位置由代码四槽定。
   窗口宽高、相机、帧率未改。
 
 记录(整备名单不再整夹点选,已完成):
@@ -395,3 +358,16 @@
   右侧名单只留持有条目。角色文件和存档都没有持有列表,名单为空,点不到渊系规则条目。
   携带槽里对不上持有名单的键,读档时清掉。
   验证:CCACHE_DISABLE=1 python -u sence/prepare/build.py 通过,产物 build/dll/prepare/prepare.dll。
+记录(位置加成迁入buff规则,已完成):
+  整备: Position_row/private_read_position 已删,位置卡不再有加成; 站位名改代码常量 position_name[4]。
+  战斗: 删除 slot_name/private_read_position; 站位名改 slot_title[4]; 加成改从 buff 读。
+  整个 json/rule/position 目录(源与build)已撤,位置由 actor_slot/slot_key 四槽确定,不再设位置规则文件。
+  唯一 buff 文件 json/rule/buff/position.json: 位置键→{正式属性键:改动值}:
+    output {attack:12}; support {}; main {speed:6}; defense {defense:10}。
+  更正: 洛莳曾把旧位置文案 攻击/治疗/速度/防御 当属性名写进 buff,它们不是正式属性键,
+    治疗在14项里根本不存在。那是旧运行副本里的占位文案,未经核对就写成规则,已撤下。
+    现在只允许代码 stat_field 的14个正式键; private_read_buff 校验 private_find_stat,未知键抛错;
+    显示名取 attribute 规则的 name。support 暂为空对象{}; 12/6/10 仍是旧占位值,未定稿。
+  验证: battle DLL 重建通过; 临时战斗启动已读入有效键和空 support,随后停在既有
+    private_read_hold => stance not held: role_0_stand(旧数据不一致,与本次无关);
+    主菜单入口已恢复并重链。build 的 buff/position.json 已与源同步。

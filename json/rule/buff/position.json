@@ -1,0 +1,12 @@
+{
+    "output": {
+        "attack": 12
+    },
+    "support": {},
+    "main": {
+        "speed": 6
+    },
+    "defense": {
+        "defense": 10
+    }
+}

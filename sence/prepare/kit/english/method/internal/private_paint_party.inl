@@ -16,7 +16,7 @@ void Prepare::private_paint_party() {
         const char* stand = "未出战";
         int pos = actor_row[static_cast<size_t>(i)].position;
         if (pos >= 0 && pos < position_count) {
-            stand = position_row[pos].name.c_str();
+            stand = position_name[pos];
         }
         private_label(cx, top - 14.0f, 16.0f, 0.0f, "角色", "center", gold_red, gold_green, gold_blue, 0.95f, 1.0f);
         private_label(cx, top - 52.0f, 28.0f, 0.0f, actor_row[static_cast<size_t>(i)].name.c_str(), "center", ink_red, ink_green, ink_blue, 0.96f, 1.0f);

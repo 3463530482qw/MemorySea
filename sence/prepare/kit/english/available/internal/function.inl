@@ -1,6 +1,5 @@
 std::string private_text(simdjson::dom::element item, const char* key, const char* where);
 void private_drop_unowned(std::string* slot, int count, const std::vector<Name_row>& list);
-void private_read_position();
 void private_seed_role();
 void private_row_box(int index, float& left, float& bottom, float& right, float& top) const;
 void private_actor_box(int index, float& left, float& bottom, float& right, float& top) const;

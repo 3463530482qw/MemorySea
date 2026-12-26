@@ -21,11 +21,16 @@ void Battle::private_paint_slot(int side, int slot) {
     }
     std::string shown = filled ? unit_name[side][slot] : "空";
     std::string speed_line = std::string("速度 ") + std::to_string(unit_speed[side][slot]);
-    std::string bonus_line = bonus_name[slot] + " +" + std::to_string(bonus_value[slot]);
-    private_label(cx, 648.0f, 15.0f, slot_name[slot], "center", slot_red[slot], slot_green[slot], slot_blue[slot], 0.95f);
+    private_label(cx, 648.0f, 15.0f, slot_title[slot], "center", slot_red[slot], slot_green[slot], slot_blue[slot], 0.95f);
     private_label(cx, 598.0f, 34.0f, shown, "center", filled ? ink_red : dim_red, filled ? ink_green : dim_green, filled ? ink_blue : dim_blue, 0.96f);
     private_label(cx, 308.0f, 16.0f, speed_line, "center", ink_red, ink_green, ink_blue, 0.88f);
-    private_label(cx, 276.0f, 16.0f, bonus_line, "center", slot_red[slot], slot_green[slot], slot_blue[slot], 0.92f);
+    float bonus_top = 276.0f;
+    for (const Stance_change& change : buff_change[slot]) {
+        int stat = private_find_stat(change.key.c_str());
+        std::string line = stat_label[stat] + (change.value >= 0 ? " +" : " ") + std::to_string(change.value);
+        private_label(cx, bonus_top, 16.0f, line, "center", slot_red[slot], slot_green[slot], slot_blue[slot], 0.92f);
+        bonus_top -= 22.0f;
+    }
     if (!acting) {
         return;
     }

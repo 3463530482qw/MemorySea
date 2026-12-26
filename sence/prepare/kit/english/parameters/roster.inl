@@ -3,13 +3,6 @@ struct Name_row {
     std::string name;
 };
 
-struct Position_row {
-    std::string key;
-    std::string name;
-    std::string bonus;
-    int value{0};
-};
-
 struct Actor_row {
     std::string key;
     std::string name;

@@ -2,7 +2,7 @@ void Battle::load() {
     canvas_w = static_cast<float>(窗口.logic_width);
     canvas_h = static_cast<float>(窗口.logic_height);
     private_read_attribute();
-    private_read_position();
+    private_read_buff();
     private_read_skill();
     private_read_stance();
     private_read_item();

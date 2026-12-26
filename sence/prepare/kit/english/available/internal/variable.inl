@@ -43,7 +43,7 @@ std::vector<Name_row> item_row;
 std::vector<Name_row> insight_row;
 std::vector<Name_row> gear_row;
 std::vector<Actor_row> actor_row;
-Position_row position_row[4];
+const char* position_name[4]{"输出位", "辅助位", "主位", "防御位"};
 const char* actor_slot[4]{"output", "support", "main", "defense"};
 const char* tab_name[7]{"角色", "姿态", "技巧", "技能", "道具", "心得", "装备"};
 std::vector<Name_row> none_row;
