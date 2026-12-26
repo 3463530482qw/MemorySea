@@ -211,34 +211,6 @@
     internal/variable.inl。
   验证:调试构建(校验层)与发布构建均通过;MemorySea.exe 重链 + 场景重建 + 运行 8s 无异常。
 
-记录(火山 + 窗口火山 全面复查,已完成):
-  阁下要求复查两个模块。逐文件通读 + 校验层实机验证,查出 6 处问题,全部修掉:
-  1) 【实质缺陷】debug_messenger 只声明未创建:回调根本没接上。实证 —— 把旧的信号量
-     bug 临时放回,校验层报错走的是"层自己的默认输出",没有我们的 "[vulkan]" 前缀,
-     说明消息没进回调。修法:create_debug_messenger 改为返回 bool(层与扩展都可用才 true),
-     实例建成后用**局部量** vk::raii::DebugUtilsMessengerEXT 建 messenger,让创建期以后
-     的消息都走回调。
-  2) 【修 1 时暴露】messenger 做成成员会晚于实例销毁,校验层报
-     "VkInstance has 1 leaked objects"(VUID-vkDestroyInstance-instance-00629)。改用局部量,
-     生命周期自然落在实例存活期内。
-  3) 【洛莳自己引入】上一轮"优化"删掉了 draw_frame 里的每帧录制,单次提交标记
-     (eOneTimeSubmit)的命令缓冲被重复提交,校验层报
-     UNASSIGNED-DrawState-CommandBufferSingleSubmitViolation。修法:恢复每帧重录(与移植前
-     一致),并在 begin.inl 注明"若改为跨帧复用需换 eSimultaneousUse"。
-  4) 实例扩展无条件启用:VK_EXT_DEBUG_UTILS_EXTENSION_NAME 直接 push,扩展不存在时
-     vkCreateInstance 会失败。修法:先 enumerateInstanceExtensionProperties 确认可用,
-     不可用则不加扩展并返回 false。
-  5) 设备扩展无条件启用:VK_KHR_SWAPCHAIN_EXTENSION_NAME 直接启用。修法:先
-     enumerateDeviceExtensionProperties 确认,缺失时抛明确异常。
-  6) 头文件内回调非静态:debug_message_callback 具外部链接,多编译单元会重复定义。修法:static。
-  另清理:Vulkan_debug_info::pnext 死字段(从未被读取)删除。
-  已知无害项(记录备查):
-  - Luos 是头文件库,实现写在 inl 里,多编译单元必然重复定义(Json/Scene 等既有模块同样如此);
-    MemorySea 主程序单编译单元、场景 DLL 各自成库,当前无冲突。
-  - find_memory_type 库内暂无调用方,留给后续贴图/字体模块用。
-  验证:调试构建(校验层全开)—— 冒烟与最大化探针零校验告警、退出 0;发布构建通过;
-    main.cpp 编译 + MemorySea.exe 重链 + mainMenu.dll 重建 + 运行 8s 无异常。
-
 记录(主菜单界面,已完成):
   槽位仍是 json「主菜单」-> dll/mainMenu/mainMenu.dll,导出函数名必须是「主菜单」。
   源在 sence/mainMenu,类 Menu,一函数一文件。字体路径只写在 json/mainMenu/menu.json。
@@ -395,3 +367,12 @@
   删除源与build的整个 json/rule/attribute; 删除 Battle::private_read_attribute 及其声明/include/load调用。
   战斗显示名改代码常量 stat_label[14](顺序同 stat_field); buff/姿态校验仍用 stat_field/private_find_stat。
   验证: battle DLL重建通过; 临时战斗启动已越过被删读取,仍停在既有 hold stance not held; 入口恢复主菜单重链。
+记录(敌人模板与角色统一,已完成):
+  json/rule/enemy/abyss.json 改成与role同构: name/intro/placeholder:true/trait[2]{name,attribute21}/carry全字段/配色。
+  甲保留原基础14值并补7乘区,乙另写一套占位值;两套21项均为int且互不相同;新增配色也是占位。
+  carry.stance 保留原两条 abyss_sink+abyss_surge(源无surge文件,运行副本原有,沿用原引用);
+    technique abyss_gauge, skill abyss_sink_drag, 其余空;没有搬其它旧敌人,未新起规则名。
+  battle: private_read_stat 有trait取traits[0].attribute,否则按旧扁平(兼容运行副本旧单位);
+    private_read_hold 先顶层stance,没有再读carry.stance(旧feng的carry无stance);仅读14基础项,7乘区未参与计算。
+  验证: 敌人顶层键序/字段与role_0一致, 2x21 int; battle DLL重建; 战斗启动回到既有 stance not held role_0_stand;
+    入口恢复主菜单并重链; build/enemy/abyss.json已同步。

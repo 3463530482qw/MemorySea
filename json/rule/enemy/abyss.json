@@ -1,21 +1,83 @@
 {
     "name": "渊",
-    "attack": 36,
-    "defense": 24,
-    "hp": 140,
-    "mp": 46,
-    "speed": 13,
-    "decision": 2,
-    "crit_rate": 18,
-    "crit_damage": 145,
-    "element_mastery": 15,
-    "element_control": 14,
-    "imbalance": 110,
-    "element_gauge": 88,
-    "luck": 16,
-    "technique": 17,
-    "stance": [
-        "abyss_sink",
-        "abyss_surge"
-    ]
+    "intro": "占位介绍。渊尚未写入。",
+    "placeholder": true,
+    "trait": [
+        {
+            "name": "特性甲",
+            "attribute": {
+                "attack": 36,
+                "defense": 24,
+                "hp": 140,
+                "mp": 46,
+                "speed": 13,
+                "decision": 2,
+                "crit_rate": 18,
+                "crit_damage": 145,
+                "element_mastery": 15,
+                "element_control": 14,
+                "imbalance": 110,
+                "element_gauge": 88,
+                "luck": 16,
+                "technique": 17,
+                "damage_increase": 6,
+                "dealt_damage_increase": 7,
+                "element_damage_increase": 8,
+                "element_buildup_increase": 9,
+                "damage_resistance": 12,
+                "element_damage_resistance": 10,
+                "element_resistance": 9
+            }
+        },
+        {
+            "name": "特性乙",
+            "attribute": {
+                "attack": 30,
+                "defense": 30,
+                "hp": 160,
+                "mp": 50,
+                "speed": 11,
+                "decision": 3,
+                "crit_rate": 14,
+                "crit_damage": 135,
+                "element_mastery": 18,
+                "element_control": 16,
+                "imbalance": 130,
+                "element_gauge": 96,
+                "luck": 12,
+                "technique": 20,
+                "damage_increase": 4,
+                "dealt_damage_increase": 5,
+                "element_damage_increase": 10,
+                "element_buildup_increase": 12,
+                "damage_resistance": 16,
+                "element_damage_resistance": 14,
+                "element_resistance": 12
+            }
+        }
+    ],
+    "carry": {
+        "stance": [
+            "abyss_sink",
+            "abyss_surge"
+        ],
+        "technique": [
+            "abyss_gauge"
+        ],
+        "skill_from_technique": [],
+        "skill": [
+            "abyss_sink_drag"
+        ],
+        "item": [],
+        "insight": [],
+        "weapon": "",
+        "armor": "",
+        "trinket": ""
+    },
+    "red": 52,
+    "green": 42,
+    "blue": 88,
+    "shade_red": 24,
+    "shade_green": 20,
+    "shade_blue": 44
 }

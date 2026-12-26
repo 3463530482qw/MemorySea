@@ -11,8 +11,14 @@ void Battle::private_read_hold() {
             配置文件.添加(path, doc);
             simdjson::dom::element body = 配置文件.获取(doc);
             simdjson::dom::array list;
-            if (body.at_key("stance").get_array().get(list) || list.size() == 0) {
-                throw std::runtime_error("Battle::private_read_hold => stance list missing: " + unit_key[side][slot]);
+            if (body.at_key("stance").get_array().get(list)) {
+                simdjson::dom::element carry;
+                if (body.at_key("carry").get(carry) || carry.at_key("stance").get_array().get(list)) {
+                    throw std::runtime_error("Battle::private_read_hold => stance list missing: " + unit_key[side][slot]);
+                }
+            }
+            if (list.size() == 0) {
+                throw std::runtime_error("Battle::private_read_hold => stance list empty: " + unit_key[side][slot]);
             }
             bool found = false;
             for (simdjson::dom::element entry : list) {
