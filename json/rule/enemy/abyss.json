@@ -26,7 +26,8 @@
                 "element_buildup_increase": 9,
                 "damage_resistance": 12,
                 "element_damage_resistance": 10,
-                "element_resistance": 9
+                "element_resistance": 9,
+                "decision_recover": 1
             }
         },
         {
@@ -52,7 +53,8 @@
                 "element_buildup_increase": 12,
                 "damage_resistance": 16,
                 "element_damage_resistance": 14,
-                "element_resistance": 12
+                "element_resistance": 12,
+                "decision_recover": 2
             }
         }
     ],

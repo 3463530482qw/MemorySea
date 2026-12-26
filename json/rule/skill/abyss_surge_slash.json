@@ -1,0 +1,14 @@
+{
+    "name": "涌斩",
+    "placeholder": true,
+    "penalty": 0,
+    "penalty_cap": 100,
+    "range": 1,
+    "target": "opposite",
+    "damage_rate": 1,
+    "hit_rate": 100,
+    "element_rate": 0,
+    "mp_cost": 4,
+    "decision_cost": 1,
+    "buff": []
+}

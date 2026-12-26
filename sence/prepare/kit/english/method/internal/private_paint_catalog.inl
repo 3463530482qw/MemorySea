@@ -19,11 +19,17 @@ void Prepare::private_paint_catalog() {
         float top = 0.0f;
         private_catalog_box(i, left, bottom, right, top);
         bool hot = private_inside(pointer_x, pointer_y, left, bottom, right, top);
-        bool held = actor >= 0 && private_held(actor, list[static_cast<size_t>(index)].key);
+        const Name_row& row = list[static_cast<size_t>(index)];
+        bool held = actor >= 0 && private_held(actor, row.key);
+        bool marked = held || row.unread;
         private_fill(left, bottom, right, top, 0.5f, 12, 22, 34, hot ? 0.9f : 0.45f);
-        uint8_t red = held ? gold_red : ink_red;
-        uint8_t green = held ? gold_green : ink_green;
-        uint8_t blue = held ? gold_blue : ink_blue;
-        private_label(left + 12.0f, top - 6.0f, 16.0f, 0.0f, list[static_cast<size_t>(index)].name.c_str(), "left", red, green, blue, held ? 0.95f : 0.88f, 1.0f);
+        uint8_t red = marked ? gold_red : ink_red;
+        uint8_t green = marked ? gold_green : ink_green;
+        uint8_t blue = marked ? gold_blue : ink_blue;
+        std::string shown = row.name;
+        if (row.unread) {
+            shown += "  ·  可学习";
+        }
+        private_label(left + 12.0f, top - 6.0f, 16.0f, 0.0f, shown.c_str(), "left", red, green, blue, marked ? 0.95f : 0.88f, 1.0f);
     }
 }

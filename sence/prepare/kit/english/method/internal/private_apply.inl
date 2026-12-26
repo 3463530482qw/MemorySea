@@ -8,6 +8,8 @@ void Prepare::private_apply(int pick) {
         if (selected_actor != actor) {
             slot_pick = -1;
             catalog_scroll = 0;
+            selected_actor = actor;
+            private_read_owned();
         }
         selected_actor = actor;
         return;
@@ -27,8 +29,13 @@ void Prepare::private_apply(int pick) {
     }
     if (pick >= 100 && pick < 100 + private_slot_count()) {
         if (tab == 0) {
-            selected_actor = pick - 100;
-            slot_pick = selected_actor;
+            int actor = pick - 100;
+            if (selected_actor != actor) {
+                selected_actor = actor;
+                catalog_scroll = 0;
+                private_read_owned();
+            }
+            slot_pick = actor;
             return;
         }
         private_toggle_slot(pick - 100);

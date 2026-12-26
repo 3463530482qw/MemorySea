@@ -4,6 +4,8 @@ void private_read_map();
 void private_read_progress();
 void private_write_text(const char* path, const std::string& body);
 void private_write_enter(int row, int col);
+void private_write_battle_enter(int row, int col);
+void private_apply_result();
 void private_write_progress();
 bool private_can(int row, int col) const;
 bool private_on_trail(int row, int col, int next_row, int next_col) const;

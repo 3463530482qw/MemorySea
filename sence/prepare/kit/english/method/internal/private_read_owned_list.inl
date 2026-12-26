@@ -22,7 +22,7 @@ void Prepare::private_read_owned_list(simdjson::dom::element carry, const char* 
         std::string path = std::string("json/rule/") + folder + "/" + owned + ".json";
         std::error_code error;
         if (!std::filesystem::exists(path, error) || error) {
-            throw std::runtime_error(std::string("Prepare::private_read_owned_list => unknown rule: ") + path);
+            continue;
         }
         std::string doc = std::string("整备拥有") + folder + owned;
         配置文件.添加(path, doc);

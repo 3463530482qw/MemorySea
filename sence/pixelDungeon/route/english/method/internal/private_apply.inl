@@ -5,10 +5,8 @@ void Route::private_apply(int pick) {
     }
     if (pick == 2) {
         if (private_can(map_height, 0) && trail_count < 16) {
-            here_boss = true;
-            trail_row[trail_count] = map_height;
-            trail_col[trail_count] = 0;
-            trail_count += 1;
+            private_write_battle_enter(map_height, 0);
+            场景.目标场景 = "战斗";
         }
         return;
     }
@@ -24,6 +22,11 @@ void Route::private_apply(int pick) {
     if (node_kind[row][col] == kind_event) {
         private_write_enter(row, col);
         场景.目标场景 = "整备";
+        return;
+    }
+    if (node_kind[row][col] == kind_fight || node_kind[row][col] == kind_elite) {
+        private_write_battle_enter(row, col);
+        场景.目标场景 = "战斗";
         return;
     }
     here_row = row;

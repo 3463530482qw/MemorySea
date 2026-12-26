@@ -55,6 +55,10 @@ void Battle::private_read_skill() {
         if (row.mp_cost < 0 || row.decision_cost < 0) {
             throw std::runtime_error("Battle::private_read_skill => cost negative: " + key);
         }
+        std::string_view target;
+        if (!body.at_key("target").get_string().get(target) && !target.empty()) {
+            row.target = std::string(target);
+        }
         simdjson::dom::array buffs;
         if (!body.at_key("buff").get_array().get(buffs)) {
             for (simdjson::dom::element item : buffs) {

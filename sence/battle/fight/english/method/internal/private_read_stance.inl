@@ -105,7 +105,7 @@ void Battle::private_read_stance() {
             }
             std::string skill_key(text);
             if (private_find_skill(skill_key.c_str()) < 0) {
-                throw std::runtime_error("Battle::private_read_stance => unknown skill: " + skill_key);
+                continue;
             }
             for (const std::string& owned : row.skill_key) {
                 if (owned == skill_key) {

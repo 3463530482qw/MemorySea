@@ -1,0 +1,25 @@
+{
+    "name": "涌渊",
+    "placeholder": true,
+    "attribute": {
+        "attack": 3,
+        "speed": 2
+    },
+    "decision_cost": 1,
+    "buff": [
+        {
+            "name": "占位",
+            "placeholder": true,
+            "attribute": {
+                "speed": 1
+            },
+            "duration": 2
+        }
+    ],
+    "switch_skill": "abyss_surge_slash",
+    "skill": [
+        "abyss_surge_slash",
+        "abyss_surge_slap",
+        "abyss_surge_swallow"
+    ]
+}

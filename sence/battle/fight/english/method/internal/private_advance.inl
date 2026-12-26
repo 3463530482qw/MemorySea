@@ -1,37 +1,35 @@
 void Battle::private_advance() {
+    private_check_end();
+    if (finished) {
+        return;
+    }
+    int side = moment_side;
+    int start = act_index + 1;
     if (moment_kind == moment_open) {
-        moment_kind = moment_begin;
+        side = first_side;
+        start = 0;
         moment_step = 0;
-        moment_side = first_side;
-        act_index = 0;
-        phase_span = span_begin;
-        return;
     }
-    if (moment_kind == moment_begin) {
-        moment_kind = moment_act;
-        act_index = 0;
-        phase_span = span_act;
-        return;
-    }
-    if (moment_kind == moment_act) {
-        int count = order_count[moment_side];
-        if (count > 0 && act_index + 1 < count) {
-            act_index += 1;
+    for (int leg = 0; leg < side_count * 2 + 2; leg++) {
+        while (start < order_count[side]) {
+            int index = start;
+            int slot = order_slot[side][index];
+            start += 1;
+            if (!unit_filled[side][slot] || unit_stat[side][slot].hp_now <= 0) {
+                continue;
+            }
+            moment_side = side;
+            act_index = index;
+            moment_kind = moment_act;
             phase_span = span_act;
+            private_begin_turn();
             return;
         }
-        moment_kind = moment_end;
-        phase_span = span_end;
-        return;
+        if (side != first_side) {
+            round_number += 1;
+        }
+        side = side == first_side ? side_count - 1 - first_side : first_side;
+        moment_step = side == first_side ? 0 : 1;
+        start = 0;
     }
-    if (moment_step == 0) {
-        moment_step = 1;
-        moment_side = side_count - 1 - first_side;
-    } else {
-        moment_step = 0;
-        moment_side = first_side;
-    }
-    moment_kind = moment_begin;
-    act_index = 0;
-    phase_span = span_begin;
 }

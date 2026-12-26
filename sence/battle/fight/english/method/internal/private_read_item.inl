@@ -41,6 +41,10 @@ void Battle::private_read_item() {
         if (row.mp_cost < 0 || row.decision_cost < 0) {
             throw std::runtime_error("Battle::private_read_item => cost negative: " + key);
         }
+        std::string_view target;
+        if (!body.at_key("target").get_string().get(target) && !target.empty()) {
+            row.target = std::string(target);
+        }
         simdjson::dom::object attribute;
         if (body.at_key("attribute").get_object().get(attribute)) {
             throw std::runtime_error("Battle::private_read_item => attribute missing: " + key);

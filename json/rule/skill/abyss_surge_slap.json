@@ -1,0 +1,23 @@
+{
+    "name": "拍渊",
+    "placeholder": true,
+    "penalty": 0,
+    "penalty_cap": 100,
+    "range": 1,
+    "target": "opposite",
+    "damage_rate": 2,
+    "hit_rate": 95,
+    "element_rate": 0,
+    "mp_cost": 8,
+    "decision_cost": 1,
+    "buff": [
+        {
+            "name": "占位",
+            "placeholder": true,
+            "attribute": {
+                "defense": -3
+            },
+            "duration": 2
+        }
+    ]
+}

@@ -1,6 +1,22 @@
 struct Name_row {
     std::string key;
     std::string name;
+    bool unread{false};
+};
+
+struct Learned_row {
+    std::string key;
+    int hp_now{0};
+    int mp_now{0};
+    int decision_now{0};
+    std::vector<std::string> stance;
+    std::vector<std::string> technique;
+    std::vector<std::string> skill;
+};
+
+struct Book_row {
+    std::string kind;
+    std::string key;
 };
 
 struct Actor_row {

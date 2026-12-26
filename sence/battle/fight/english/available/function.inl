@@ -1,2 +1,2 @@
 void load();
-void frame(float seconds, float pulse);
+void frame(float pointer_x, float pointer_y, bool click, float seconds, float pulse);

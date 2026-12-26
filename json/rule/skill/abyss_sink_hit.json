@@ -1,0 +1,14 @@
+{
+    "name": "沉击",
+    "placeholder": true,
+    "penalty": 0,
+    "penalty_cap": 100,
+    "range": 1,
+    "target": "opposite",
+    "damage_rate": 2,
+    "hit_rate": 90,
+    "element_rate": 0,
+    "mp_cost": 10,
+    "decision_cost": 1,
+    "buff": []
+}

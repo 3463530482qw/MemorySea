@@ -26,7 +26,8 @@
                 "element_buildup_increase": 5,
                 "damage_resistance": 10,
                 "element_damage_resistance": 8,
-                "element_resistance": 8
+                "element_resistance": 8,
+                "decision_recover": 1
             }
         },
         {
@@ -52,13 +53,15 @@
                 "element_buildup_increase": 4,
                 "damage_resistance": 18,
                 "element_damage_resistance": 16,
-                "element_resistance": 14
+                "element_resistance": 14,
+                "decision_recover": 1
             }
         }
     ],
     "carry": {
         "stance": [
-            "abyss_sink"
+            "abyss_sink",
+            "abyss_surge"
         ],
         "technique": [
             "abyss_gauge"

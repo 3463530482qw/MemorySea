@@ -1,11 +1,14 @@
 void Battle::private_paint() {
-    private_paint_sea();
-    private_paint_head();
-    private_paint_order();
-    private_paint_beats();
+    if (finished) {
+        private_paint_result();
+        return;
+    }
+    private_paint_background();
+    private_paint_topbar();
     for (int side = 0; side < side_count; side++) {
         for (int slot = 0; slot < slot_count; slot++) {
-            private_paint_slot(side, slot);
+            private_paint_dossier(side, slot);
         }
     }
+    private_paint_dock();
 }

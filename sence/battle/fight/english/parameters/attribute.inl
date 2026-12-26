@@ -7,6 +7,8 @@ struct Unit_stat {
     int mp_now{0};
     int speed{0};
     int decision{0};
+    int decision_now{0};
+    int decision_recover{0};
     int crit_rate{0};
     int crit_damage{0};
     int element_mastery{0};
@@ -34,7 +36,7 @@ const Stat_field stat_field[] = {
     {"hp", "cap", "full", &Unit_stat::hp_max, &Unit_stat::hp_now},
     {"mp", "cap", "full", &Unit_stat::mp_max, &Unit_stat::mp_now},
     {"speed", "int", "none", &Unit_stat::speed, nullptr},
-    {"decision", "int", "none", &Unit_stat::decision, nullptr},
+    {"decision", "cap", "full", &Unit_stat::decision, &Unit_stat::decision_now},
     {"crit_rate", "percent", "none", &Unit_stat::crit_rate, nullptr},
     {"crit_damage", "percent", "none", &Unit_stat::crit_damage, nullptr},
     {"element_mastery", "int", "none", &Unit_stat::element_mastery, nullptr},
@@ -42,6 +44,7 @@ const Stat_field stat_field[] = {
     {"imbalance", "cap", "empty", &Unit_stat::imbalance_max, &Unit_stat::imbalance_now},
     {"element_gauge", "cap", "empty", &Unit_stat::element_max, &Unit_stat::element_now},
     {"luck", "percent", "none", &Unit_stat::luck, nullptr},
-    {"technique", "int", "none", &Unit_stat::technique, nullptr}
+    {"technique", "int", "none", &Unit_stat::technique, nullptr},
+    {"decision_recover", "int", "none", &Unit_stat::decision_recover, nullptr}
 };
-constexpr int stat_field_count = 14;
+constexpr int stat_field_count = 15;

@@ -1,0 +1,17 @@
+{
+    "defense_scale": 100.0,
+    "technique_chance_per_point": 1.0,
+    "technique_damage_per_point": 0.01,
+    "enemy_max_hp_rate": 0.45,
+    "enemy_damage_rate": 0.22,
+    "hp_recover_rate": 0.1,
+    "currency_amount": 20,
+    "loot_repeat_rate": 0.77,
+    "loot_item_rate": 0.5,
+    "loot_skill_rate": 0.4,
+    "loot_technique_rate": 0.2,
+    "loot_stance_rate": 0.1,
+    "loot_character_rate": 0.05,
+    "max_actions_per_turn": 32,
+    "max_loot_rounds": 1000
+}

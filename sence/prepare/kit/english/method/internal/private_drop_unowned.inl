@@ -5,7 +5,7 @@ void Prepare::private_drop_unowned(std::string* slot, int count, const std::vect
         }
         bool owned = false;
         for (const Name_row& row : list) {
-            if (row.key == slot[i]) {
+            if (!row.unread && row.key == slot[i]) {
                 owned = true;
                 break;
             }

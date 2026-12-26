@@ -25,6 +25,8 @@ using 路线 = Route;
 #include "english/method/internal/private_read_progress.inl"
 #include "english/method/internal/private_write_text.inl"
 #include "english/method/internal/private_write_enter.inl"
+#include "english/method/internal/private_write_battle_enter.inl"
+#include "english/method/internal/private_apply_result.inl"
 #include "english/method/internal/private_write_progress.inl"
 #include "english/method/internal/private_can.inl"
 #include "english/method/internal/private_on_trail.inl"

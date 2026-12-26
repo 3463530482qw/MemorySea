@@ -7,6 +7,10 @@ void Prepare::private_assign(int catalog_index) {
     if (actor < 0) {
         return;
     }
+    if ((tab == 1 || tab == 2 || tab == 3) && list[static_cast<size_t>(catalog_index)].unread) {
+        private_learn(catalog_index);
+        return;
+    }
     const std::string& key = list[static_cast<size_t>(catalog_index)].key;
     int count = private_slot_count();
     for (int i = 0; i < count; i++) {
