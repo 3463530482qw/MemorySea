@@ -19,7 +19,14 @@
                 "imbalance": 80,
                 "element_gauge": 110,
                 "luck": 12,
-                "technique": 8
+                "technique": 8,
+                "damage_increase": 8,
+                "dealt_damage_increase": 10,
+                "element_damage_increase": 6,
+                "element_buildup_increase": 5,
+                "damage_resistance": 5,
+                "element_damage_resistance": 4,
+                "element_resistance": 4
             }
         },
         {
@@ -38,7 +45,14 @@
                 "imbalance": 90,
                 "element_gauge": 100,
                 "luck": 18,
-                "technique": 10
+                "technique": 10,
+                "damage_increase": 6,
+                "dealt_damage_increase": 8,
+                "element_damage_increase": 5,
+                "element_buildup_increase": 8,
+                "damage_resistance": 8,
+                "element_damage_resistance": 6,
+                "element_resistance": 6
             }
         }
     ],

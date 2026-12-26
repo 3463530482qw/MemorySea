@@ -384,3 +384,9 @@
   build 三角色副本已同步。验证: roleSelect/prepare DLL 编译通过; 临时角色选择启动7s无stderr;
     暂移 build party 后整备启动7s无stderr,party 已还原; 入口恢复主菜单并重链。
   战斗未改: 选中的模板目前只记录在 trait 下标,尚未用于战斗属性计算。
+记录(角色模板新增7项增伤乘区,已完成):
+  每个 trait[].attribute 在14项基础属性后追加: damage_increase 伤害增加; dealt_damage_increase 造成伤害增加;
+    element_damage_increase 元素伤害增加; element_buildup_increase 元素积蓄增加; damage_resistance 伤害抗性;
+    element_damage_resistance 元素伤害抗性; element_resistance 元素抗性。
+  数值为占位; 每角色两套模板的21项全部不同。只改三份角色JSON,未新增attribute规则文件、未改代码。
+  验证: 3角色x2模板x21字段均为int; build三角色副本已同步; attribute对象仍非空,选角读取不受影响。
