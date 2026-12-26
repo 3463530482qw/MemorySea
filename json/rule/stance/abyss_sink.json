@@ -1,9 +1,25 @@
 {
     "name": "沉渊",
-    "attribute": {},
+    "placeholder": true,
+    "attribute": {
+        "attack": 5
+    },
+    "decision_cost": 2,
+    "buff": [
+        {
+            "name": "占位",
+            "placeholder": true,
+            "attribute": {
+                "defense": 4
+            },
+            "duration": 2
+        }
+    ],
+    "switch_skill": "abyss_sink_drag",
     "skill": [
         "abyss_sink_stab",
         "abyss_sink_hit",
-        "abyss_sink_drag"
+        "abyss_sink_drag",
+        "abyss_surge_swallow"
     ]
 }

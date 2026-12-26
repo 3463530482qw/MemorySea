@@ -46,6 +46,15 @@ void Battle::private_read_skill() {
         if (!body.at_key("element_rate").get_int64().get(number)) {
             row.element_rate = static_cast<int>(number);
         }
+        if (!body.at_key("mp_cost").get_int64().get(number)) {
+            row.mp_cost = static_cast<int>(number);
+        }
+        if (!body.at_key("decision_cost").get_int64().get(number)) {
+            row.decision_cost = static_cast<int>(number);
+        }
+        if (row.mp_cost < 0 || row.decision_cost < 0) {
+            throw std::runtime_error("Battle::private_read_skill => cost negative: " + key);
+        }
         simdjson::dom::array buffs;
         if (!body.at_key("buff").get_array().get(buffs)) {
             for (simdjson::dom::element item : buffs) {

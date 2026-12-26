@@ -1,3 +1,19 @@
 {
-    "name": "测渊"
+    "name": "测渊",
+    "placeholder": true,
+    "attribute": {
+        "technique": 3
+    },
+    "buff": [
+        {
+            "name": "占位",
+            "placeholder": true,
+            "attribute": {
+                "element_control": 4
+            },
+            "duration": 2
+        }
+    ],
+    "mp_cost_rate": 0.8,
+    "final_damage_rate": 1.2
 }

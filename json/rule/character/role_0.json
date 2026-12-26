@@ -67,7 +67,9 @@
         "skill": [
             "abyss_sink_drag"
         ],
-        "item": [],
+        "item": [
+            "item_0"
+        ],
         "insight": [],
         "weapon": "",
         "armor": "",

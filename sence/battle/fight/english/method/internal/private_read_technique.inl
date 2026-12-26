@@ -26,6 +26,67 @@ void Battle::private_read_technique() {
         Technique_row row;
         row.key = key;
         row.name = private_text(body, "name", "Battle::private_read_technique");
+        simdjson::dom::object attribute;
+        if (!body.at_key("attribute").get_object().get(attribute)) {
+            for (auto pair : attribute) {
+                std::string stat_key(pair.key);
+                if (private_find_stat(stat_key.c_str()) < 0) {
+                    throw std::runtime_error("Battle::private_read_technique => unknown attribute: " + stat_key);
+                }
+                int64_t as_int = 0;
+                double as_double = 0.0;
+                Stance_change change;
+                change.key = stat_key;
+                if (!pair.value.get_int64().get(as_int)) {
+                    change.value = static_cast<int>(as_int);
+                } else if (!pair.value.get_double().get(as_double)) {
+                    change.value = static_cast<int>(as_double);
+                } else {
+                    throw std::runtime_error("Battle::private_read_technique => attribute not a number: " + stat_key);
+                }
+                row.attribute.push_back(change);
+            }
+        }
+        simdjson::dom::array buffs;
+        if (!body.at_key("buff").get_array().get(buffs)) {
+            for (simdjson::dom::element item : buffs) {
+                Skill_buff buff;
+                buff.duration = private_number(item, "duration", "Battle::private_read_technique");
+                simdjson::dom::object buff_attribute;
+                if (item.at_key("attribute").get_object().get(buff_attribute)) {
+                    throw std::runtime_error("Battle::private_read_technique => buff attribute missing: " + key);
+                }
+                for (auto pair : buff_attribute) {
+                    std::string stat_key(pair.key);
+                    if (private_find_stat(stat_key.c_str()) < 0) {
+                        throw std::runtime_error("Battle::private_read_technique => unknown buff attribute: " + stat_key);
+                    }
+                    int64_t as_int = 0;
+                    double as_double = 0.0;
+                    Stance_change change;
+                    change.key = stat_key;
+                    if (!pair.value.get_int64().get(as_int)) {
+                        change.value = static_cast<int>(as_int);
+                    } else if (!pair.value.get_double().get(as_double)) {
+                        change.value = static_cast<int>(as_double);
+                    } else {
+                        throw std::runtime_error("Battle::private_read_technique => buff attribute not a number: " + stat_key);
+                    }
+                    buff.attribute.push_back(change);
+                }
+                row.buff.push_back(buff);
+            }
+        }
+        double rate = 0.0;
+        if (!body.at_key("mp_cost_rate").get_double().get(rate)) {
+            row.mp_cost_rate = rate;
+        }
+        if (!body.at_key("final_damage_rate").get_double().get(rate)) {
+            row.final_damage_rate = rate;
+        }
+        if (row.mp_cost_rate < 0.0 || row.final_damage_rate < 0.0) {
+            throw std::runtime_error("Battle::private_read_technique => negative coefficient: " + key);
+        }
         technique_row.push_back(row);
     }
     if (technique_row.empty()) {

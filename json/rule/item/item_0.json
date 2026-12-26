@@ -1,0 +1,27 @@
+{
+    "name": "占位",
+    "placeholder": true,
+    "penalty": 0,
+    "penalty_cap": 100,
+    "range": 1,
+    "target": "opposite",
+    "damage_rate": 1,
+    "hit_rate": 100,
+    "element_rate": 1,
+    "mp_cost": 0,
+    "decision_cost": 1,
+    "max_uses": 2,
+    "attribute": {
+        "attack": 3
+    },
+    "buff": [
+        {
+            "name": "占位",
+            "placeholder": true,
+            "attribute": {
+                "defense": 4
+            },
+            "duration": 2
+        }
+    ]
+}

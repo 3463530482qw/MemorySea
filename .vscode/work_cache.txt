@@ -177,40 +177,6 @@
     (Json/Scene/Run/Thread/Window_time/Window_vulkan),符合类标准定义。
   验证:main.cpp 编译 + MemorySea.exe 重链 + mainMenu.dll 重建 + 运行 8s 无异常。
 
-记录(调试构建设置校验层报错抛出 + 两个真 bug,已完成):
-  阁下的要求:debug_message_callback.inl 里用 throw std::runtime_error。落地后调试构建
-  (不定义 NDEBUG,校验层开启)暴露出三处问题,全部修掉:
-  1) 编译不过的两处:
-     - debug_message_callback 在 create_debug_messenger 之后才被引入 → main.hpp 里把
-       debug_message_callback.inl 调到 create_debug_messenger.inl 之前。
-     - setEnabledValidationFeatures 收 ArrayProxyNoTemporaries,吃不下临时 vector → 先落
-       到具名 lvalue(enabled_features 成员)。
-     - collect_validation_features 原本被声明在类作用域(声明写在类内 include 里)→ 改为
-       命名空间作用域自由函数,声明独立成 english/available/function.inl(类内成员声明改名
-       class.inl),加 inline。
-  2) 真 bug:validation_features.pEnabledValidationFeatures 指向函数内局部 vector,出函数即
-     悬垂 —— 校验层立刻报 "pEnabledValidationFeatures[0] (49) 越界"。改为成员
-     enabled_features,与 validation_features 同寿命。
-  3) 真 bug:render_finished 信号量跨交换链图像复用,校验层报
-     VUID-vkQueueSubmit-pSignalSemaphores-00067。改为:取像信号每在途帧一个
-     (image_available_per_frame,取像前不知图像索引),渲染完成信号每图像一个
-     (render_finished_per_image,按 image_index 取),交换链重建时按新图像数重建。
-  回调行为:先打印,再对 eError 抛 std::runtime_error,异常经创建点(如 vkCreateInstance)
-    带回应用;Warning 等只打印。Note:校验层报错时错误文字会同时出现在 stderr 与异常消息里。
-  验证:调试构建(校验层)运行 —— 初始化/改尺寸/最小化/恢复全通过且零校验告警;
-    发布构建(NDEBUG)同样通过;main.cpp 编译 + MemorySea.exe 重链 + 场景重建 + 运行 8s 通过。
-
-记录(available 目录恢复标准文件集,已完成):
-  阁下指出 luos/vulkan/english/available/class.inl 不该存在。起因:洛莳为了让
-  collect_validation_features 这个自由函数有地方声明,另造了 class.inl 和一个自由函数声明文件。
-  改法(辅助函数收进类内,不再另立文件):
-  - collect_validation_features 改为 Vulkan 私有成员函数(实现仍独占
-    english/collect_validation_features.inl 一支),声明并入 internal/function.inl。
-  - class.inl 改名回标准名 function.inl(公开成员声明),另建的 function.inl 删除。
-  available 目录回归标准四件:function.inl / variable.inl / internal/function.inl /
-    internal/variable.inl。
-  验证:调试构建(校验层)与发布构建均通过;MemorySea.exe 重链 + 场景重建 + 运行 8s 无异常。
-
 记录(主菜单界面,已完成):
   槽位仍是 json「主菜单」-> dll/mainMenu/mainMenu.dll,导出函数名必须是「主菜单」。
   源在 sence/mainMenu,类 Menu,一函数一文件。字体路径只写在 json/mainMenu/menu.json。
@@ -384,3 +350,31 @@
     private_read_skill 读这些字段和buff[]; 旧运行副本技能缺range/duration按默认,buff[]空可读。
   验证: JSON parse; battle DLL编译; 临时战斗启动读入新技能字段后仍停既有 hold role_0_stand; 入口恢复主菜单重链。
   build skill/abyss_sink_drag.json 已同步。
+记录(技能补蓝量与决策点消耗,已完成):
+  skill/abyss_sink_drag.json 在element_rate后加 mp_cost:10(蓝量消耗), decision_cost:1(决策点消耗); 均为占位整数。
+  battle: Skill_row 增 mp_cost/decision_cost; private_read_skill 可选读取(旧运行副本缺省为0), 负值抛错。
+  验证: 规则JSON校验通过; battle DLL重建; 临时战斗启动读入新字段后仍停既有hold role_0_stand;
+    入口恢复主菜单重链; build技能副本已同步。
+记录(姿态规则补属性/切换费用/buff/切换技能/四技能,已完成):
+  stance/abyss_sink.json: placeholder:true; attribute {attack:5}; decision_cost:2;
+    buff [{name:"占位",placeholder:true,attribute:{defense:4},duration:2}]; switch_skill:"abyss_sink_drag";
+    skill 四项 [abyss_sink_stab,abyss_sink_hit,abyss_sink_drag,abyss_surge_swallow],无重复,切换技能在列表中。
+    前三项原样保留;第四项复用运行副本已有占位技能,未新造名字;所有新数值为占位。
+  battle: Stance_row 增 decision_cost/buff(Skill_buff列表)/switch_skill; private_read_stance 读取并校验
+    决策费非负、buff属性为正式键、switch_skill必须在skill列表;旧运行副本缺这些字段按0/空兼容。
+  验证: JSON检查; battle DLL重建; 临时战斗启动读入后仍停既有 stance not held role_0_stand; 入口恢复主菜单重链;
+    build stance/abyss_sink.json 已同步(四技能)。
+记录(技巧规则补属性改动/buff/系数,已完成):
+  technique/abyss_gauge.json: placeholder:true; attribute {technique:3};
+    buff [{name:"占位",placeholder:true,attribute:{element_control:4},duration:2}];
+    mp_cost_rate:0.8(蓝量消耗系数), final_damage_rate:1.2(最终出伤系数); 系数是倍率,1.0为原值,全为占位。
+  battle: Technique_row 增 attribute(Stance_change列表)/buff(Skill_buff列表)/double mp_cost_rate/final_damage_rate(默认1.0);
+    private_read_technique 解析这些字段; 旧运行副本缺省按空/1.0兼容,负系数抛错,属性键限正式14项。
+  验证: JSON校验+battle DLL重建; 临时战斗启动读入后仍停既有hold role_0_stand; 入口恢复主菜单重链; build技巧文件已同步。
+记录(道具规则模板,已完成):
+  新增 json/rule/item/item_0.json(name:"占位",placeholder:true): penalty0/cap100,range1,target opposite,
+    damage_rate1,hit_rate100,element_rate1,mp_cost0,decision_cost1,max_uses2,attribute{attack:3};
+    buff[{name:"占位",placeholder:true,attribute:{defense:4},duration:2}]。均为占位值。
+  battle: Item_row 增同Skill各项+max_uses+attribute+buff; private_read_item读入并校验非负、max_uses>0、属性为正式键。
+  三角色 carry.item 改为["item_0"]; build的item/角色副本已同步(旧运行副本无item目录仍按空读)。
+  验证: JSON/引用检查,battle DLL重建,临时战斗启动读入后仍停既有hold role_0_stand; 入口恢复主菜单重链。

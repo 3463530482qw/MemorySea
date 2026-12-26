@@ -50,6 +50,50 @@ void Battle::private_read_stance() {
             change.value = value;
             row.attribute.push_back(change);
         }
+        int64_t number = 0;
+        if (!body.at_key("decision_cost").get_int64().get(number)) {
+            row.decision_cost = static_cast<int>(number);
+        }
+        if (row.decision_cost < 0) {
+            throw std::runtime_error("Battle::private_read_stance => decision cost negative: " + key);
+        }
+        simdjson::dom::array buffs;
+        if (!body.at_key("buff").get_array().get(buffs)) {
+            for (simdjson::dom::element item : buffs) {
+                Skill_buff buff;
+                buff.duration = private_number(item, "duration", "Battle::private_read_stance");
+                simdjson::dom::object buff_attribute;
+                if (item.at_key("attribute").get_object().get(buff_attribute)) {
+                    throw std::runtime_error("Battle::private_read_stance => buff attribute missing: " + key);
+                }
+                for (auto pair : buff_attribute) {
+                    std::string stat_key(pair.key);
+                    if (private_find_stat(stat_key.c_str()) < 0) {
+                        throw std::runtime_error("Battle::private_read_stance => unknown buff attribute: " + stat_key);
+                    }
+                    int64_t as_int = 0;
+                    double as_double = 0.0;
+                    Stance_change change;
+                    change.key = stat_key;
+                    if (!pair.value.get_int64().get(as_int)) {
+                        change.value = static_cast<int>(as_int);
+                    } else if (!pair.value.get_double().get(as_double)) {
+                        change.value = static_cast<int>(as_double);
+                    } else {
+                        throw std::runtime_error("Battle::private_read_stance => buff attribute not a number: " + stat_key);
+                    }
+                    buff.attribute.push_back(change);
+                }
+                row.buff.push_back(buff);
+            }
+        }
+        std::string_view switch_text;
+        if (!body.at_key("switch_skill").get_string().get(switch_text) && !switch_text.empty()) {
+            row.switch_skill = std::string(switch_text);
+            if (private_find_skill(row.switch_skill.c_str()) < 0) {
+                throw std::runtime_error("Battle::private_read_stance => unknown switch skill: " + row.switch_skill);
+            }
+        }
         simdjson::dom::array list;
         if (body.at_key("skill").get_array().get(list) || list.size() == 0) {
             throw std::runtime_error("Battle::private_read_stance => skill group missing: " + key);
@@ -69,6 +113,18 @@ void Battle::private_read_stance() {
                 }
             }
             row.skill_key.push_back(skill_key);
+        }
+        if (!row.switch_skill.empty()) {
+            bool listed = false;
+            for (const std::string& skill_key : row.skill_key) {
+                if (skill_key == row.switch_skill) {
+                    listed = true;
+                    break;
+                }
+            }
+            if (!listed) {
+                throw std::runtime_error("Battle::private_read_stance => switch skill not in stance: " + row.switch_skill);
+            }
         }
         stance_row.push_back(row);
     }
