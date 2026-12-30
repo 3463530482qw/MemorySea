@@ -9,6 +9,8 @@ void private_fill(float left, float bottom, float right, float top, float z, uin
 void private_line(float x0, float y0, float x1, float y1, float z, uint8_t red, uint8_t green, uint8_t blue, float alpha);
 void private_diamond(float x, float y);
 void private_chevron(float tip_x, float tip_y, float alpha);
+float private_ease(float t) const;
+void private_mark(float step);
 void private_label(float x, float top, float size, const char* value, uint8_t red, uint8_t green, uint8_t blue, float alpha, float gap);
 void private_paint();
 void private_paint_back();
