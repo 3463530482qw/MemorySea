@@ -28,6 +28,7 @@ using 菜单 = Menu;
 #include "english/method/internal/private_diamond.inl"
 #include "english/method/internal/private_chevron.inl"
 #include "english/method/internal/private_ease.inl"
+#include "english/method/internal/private_side_wave.inl"
 #include "english/method/internal/private_mark.inl"
 #include "english/method/internal/private_label.inl"
 #include "english/method/internal/private_paint.inl"

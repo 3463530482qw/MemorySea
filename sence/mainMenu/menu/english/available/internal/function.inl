@@ -10,6 +10,7 @@ void private_line(float x0, float y0, float x1, float y1, float z, uint8_t red, 
 void private_diamond(float x, float y);
 void private_chevron(float tip_x, float tip_y, float alpha);
 float private_ease(float t) const;
+float private_side_wave(int side) const;
 void private_mark(float step);
 void private_label(float x, float top, float size, const char* value, uint8_t red, uint8_t green, uint8_t blue, float alpha, float gap);
 void private_paint();

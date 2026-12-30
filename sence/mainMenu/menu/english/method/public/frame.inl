@@ -1,5 +1,5 @@
 void Menu::frame(float pointer_x, float pointer_y, bool click, bool up, bool down, bool confirm, bool back, float frame_seconds, float frame_pulse) {
-    (void)frame_seconds;
+    seconds = frame_seconds;
     (void)frame_pulse;
     private_mark(static_cast<float>(窗口.time.dt));
     bool in_panel = private_in_panel(pointer_x, pointer_y);
