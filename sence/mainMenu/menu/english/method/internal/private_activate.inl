@@ -12,6 +12,10 @@ void Menu::private_activate() {
         return;
     }
     if (index == 2) {
+        setting_open = true;
+        return;
+    }
+    if (index == 3) {
         窗口.isrun = false;
     }
 }

@@ -4,54 +4,6 @@
   缓存目录 D:/mingw64/ccache-cache 在沙箱外,疑似锁/IO 问题,待查。
 
 
-记录(Luos 火山 + 窗口火山初始化移植,已完成):
-  目标:把 MemorySea 的 youklx::火山 / wvulkan 初始化按 Luos 风格重做,到命令缓冲录制为止。
-  最终文件数 35(已按阁下意见把上百个碎片合并):
-  - luos/vulkan:main.hpp(类内联声明)、create_instance.inl、create_debug_messenger.inl
-    (validation 层探测/回调/内存类型查询)、pick_physical_device.inl(含评分)、
-    create_logical_device.inl(含队列族查找/init/中文接口)。
-  - luos/window/.../window_vulkan:main.hpp(类 + 参数子类包含)、english/initialize.inl
-    (初始化流程/队列族/命令录制/析构)、create_swapchain.inl(视口/表面/交换链/图像视图)、
-    create_objects.inl(渲染通道/帧缓冲/命令池/命令缓冲/同步)、draw_frame.inl(取像/提交/呈现)、
-    rebuild.inl(改尺寸重建)、destroy.inl、parameters/*/main.hpp(参数子类各一支)。
-  设计要点:
-  - 去掉旧版裸指针注入(physicalDevice/device/surface/framebuffer...),改为初始化时按值传参。
-  - 火山以"窗口.火山"为唯一实例:旧 Window 有 vulkan 成员、示例程序另建全局火山,运行期混用
-    会让 run() 读到未初始化成员(表现为设备句柄为 0)。已删 Window 内部 vulkan 成员,火山放公开成员。
-  - 窗口尺寸变化只置 rebuild_flag + pending 尺寸,实际重建放 draw_frame 开头(最小化时跳过);
-    取像/呈现的 OutOfDate 不当异常抛出,只置重建标记。
-  - 视口状态(尺寸/偏移/缩放)从 command_buffer 挪到独立的 Vulkan_viewport,修掉旧 window_resize
-    里 cut_offset 写错字段、viewport_height 被清零两处毛病;mouse_update 同步改用视口。
-  - Window::resize 三个重载原来不改 width/height(改尺寸后逻辑尺寸不同步),已统一走
-    SDL_SetWindowSize + 视口重建 + 重建请求。
-  - wiall.hpp 的 STB_TRUETYPE_IMPLEMENTATION 改 #ifndef 保护:原写法让每个包含 wiall 的编译
-    单元都落地一份 stbtt 符号,多单元链接必冲突。
-  验证:D:/Luos/.vscode/vulkan_smoke/(smoke_unity.cpp + smoke.cpp + mini.cpp,已 gitignore)
-    编译+运行通过 — images=3、extent 960x540、120 帧呈现成功、改尺寸后 extent=1280x720 且
-    帧缓冲随重建刷新;MemorySea main.cpp 仍可编译(apitest.cpp 用的是旧 API,未动)。
-
-记录(Luos 火山/窗口火山 按一函数一文件拆开 + main.cpp 初始化,已完成):
-  细粒度拆分与主程序初始化已落地,后续记录以"火山归应用持有"为准。
-
-记录(修正:火山归应用持有,窗口只借用,已完成):
-  阁下指出火山是通用模块、不该被窗口拥有。原设计把 Vulkan 放进 Window 成员,已改回:
-  - Window 彻底去掉 Vulkan 成员(不再有 vulkan/火山 别名)。
-  - Window_vulkan 内部改为借用指针 `Vulkan* vulkan{nullptr}`(非拥有):initialize 时绑定,
-    destroy 时解绑并把 initialized 置假;draw_frame/rebuild/destroy/destroy_resources/
-    find_graphics_queue_family 一律不吃参数,内部走借用指针。
-  - 由此一份火山可服务多个窗口:实例与设备只有一份,窗口各自持有表面/交换链/命令缓冲,
-    destroy 只回收窗口自己的资源。
-
-记录(火山放进 vmain 全局,已完成):
-  阁下指出火山既是通用模块,就该和其它服务一样放 vmain;vmode 里那条旧
-  `API Gnik_luos::Vulkan vulkan;` 也一并换掉。现状:
-  - vmain.inl:`API Gnik_luos::火山 火山;`(与场景/配置文件/线程/运行/窗口/图片并列)。
-  - vmode.inl:`API Gnik_luos::火山 火山;`(dllimport 镜像,场景模块可直接引用火山)。
-  - main.cpp 不再有局部火山,直接用全局 火山.init / 窗口.window_vulkan.initialize(火山, ...)。
-  - Window 无 Vulkan 成员;Window_vulkan 只有 `Vulkan* vulkan` 借用指针,initialize 绑定、
-    destroy 解绑,窗口不参与火山生命周期。
-  验证:窗口火山冒烟(960x540 → 120 帧 → 1280x720 重建)=通过;
-    main.cpp 编译 + MemorySea.exe 重链(导出表含 `火山`)+ mainMenu.dll 重建 + 运行 8s 无异常。
 
 坑(最小化后开窗口抛 "surface is not ready: ErrorOutOfDateKHR",已修):
   根因两处:
@@ -395,3 +347,10 @@
   每条角色卡:名称/席位、姿态/速度、技巧三行按同基线,下方生命(绿)、蓝量(蓝)、元素积蓄(橙)、决策(金)四条亮色粗条紧邻排列,统一34间距、10厚;每条标签左对齐、当前/上限值右对齐;底部固定状态栏显示增益青绿/减益红徽章(如元2、速1),位置不再挤占文字或条。
   元素积蓄已实际接入:命中且技能element_rate>0时,目标element_now增加 min(上限-当前, round(element_rate×攻击者元素掌控)),显示在橙条和战报。实机一次拖渊后敌方63→45血、元素积蓄0→10/88、决策0/2、角色蓝50→40、下一轮决策回满;增益/减益图标同时显示在下栏。
   验证:字号仍为共享9档;全量build通过,正式入口与原存档恢复;预览 work/battle_rows_layout.webp(紧凑单排)。
+记录(主菜单按设计稿重做,已完成):
+  画面:黑底白线框。四角折线,左侧竖线,标题「记忆之海」竖排,右侧开始/继续/设置/退出。
+  选中项靠近文字放短竖线和白色「<」,未选中的短竖线和淡「<」留在右侧。竖轴两端是白边粉心菱形。
+  开始进角色选择。继续沿用记录:有档进 pixelDungeon,没档开同风格浮层。设置开空面板,点外侧或 Esc 关闭。退出关窗。
+  浮层铺暗整页,框盖住菜单列,不压标题竖线。字号只用 64 与 120,换掉主菜单独占用的 72 与 40。
+  字体仍是启动时加载的霞鹜文楷细体。
+  验证:CCACHE_DISABLE=1 单场景构建通过。开窗画面与稿子布局一致。预览 work/menu_small.png,设置浮层 work/menu_setting.png。预览窗口已关。
