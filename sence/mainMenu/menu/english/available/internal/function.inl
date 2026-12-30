@@ -7,6 +7,7 @@ bool private_row_ready(simdjson::dom::element row_el);
 void private_activate();
 void private_fill(float left, float bottom, float right, float top, float z, uint8_t red, uint8_t green, uint8_t blue, float alpha);
 void private_line(float x0, float y0, float x1, float y1, float z, uint8_t red, uint8_t green, uint8_t blue, float alpha);
+void private_fade(float x0, float y0, float x1, float y1, float z, float alpha0, float alpha1);
 void private_diamond(float x, float y);
 void private_chevron(float tip_x, float tip_y, float alpha);
 float private_ease(float t) const;
