@@ -8,7 +8,8 @@ void Menu::private_paint_items() {
         private_line(tick_x, item_center[i] - tick_half, tick_x, item_center[i] + tick_half, mark_z, 255, 255, 255, tick_alpha);
         private_chevron(hot ? chevron_near : chevron_far, item_center[i], hot ? 1.0f : 0.45f);
     }
-    private_line(spine_x, spine_bottom, spine_x, spine_top, mark_z, 255, 255, 255, 1.0f);
+    float reach = diamond_outer * 1.41421356f;
+    private_line(spine_x, diamond_y[1] + reach - 1.5f, spine_x, diamond_y[0] - reach + 1.5f, mark_z, 255, 255, 255, 1.0f);
     private_diamond(spine_x, diamond_y[0]);
     private_diamond(spine_x, diamond_y[1]);
 }

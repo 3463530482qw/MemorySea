@@ -25,8 +25,6 @@ float tick_near{980.0f};
 float tick_far{1284.0f};
 float tick_half{41.0f};
 float spine_x{1220.0f};
-float spine_top{742.0f};
-float spine_bottom{159.0f};
 float diamond_y[2]{730.0f, 170.0f};
 float diamond_outer{8.0f};
 float diamond_inner{4.5f};
