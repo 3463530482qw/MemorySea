@@ -31,6 +31,8 @@ float mark_time[4]{0.0f, 0.0f, 0.0f, 0.0f};
 float mark_dur[4]{0.0f, 0.0f, 0.0f, 0.0f};
 float mark_span{0.28f};
 float seconds{0.0f};
+float intro_time{0.0f};
+float intro_span{1.8f};
 float border_lap{5.0f};
 float border_reach_x{108.0f};
 float border_reach_y{72.0f};

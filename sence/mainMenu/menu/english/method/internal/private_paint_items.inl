@@ -1,4 +1,8 @@
 void Menu::private_paint_items() {
+    if (intro_time < intro_span) {
+        private_open_items();
+        return;
+    }
     for (int i = 0; i < item_count; i++) {
         float mix = mark_mix[i];
         float red_f = 186.0f + 69.0f * mix;
@@ -17,6 +21,6 @@ void Menu::private_paint_items() {
     }
     float reach = diamond_outer * 1.41421356f;
     private_line(spine_x, diamond_y[1] + reach - 1.5f, spine_x, diamond_y[0] - reach + 1.5f, mark_z, 255, 255, 255, 1.0f);
-    private_diamond(spine_x, diamond_y[0]);
-    private_diamond(spine_x, diamond_y[1]);
+    private_diamond(spine_x, diamond_y[0], 1.0f);
+    private_diamond(spine_x, diamond_y[1], 1.0f);
 }
