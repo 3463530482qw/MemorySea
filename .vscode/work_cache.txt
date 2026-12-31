@@ -380,3 +380,8 @@
   设置和继续共用这一框。
   验证:CCACHE_DISABLE=1 单场景构建通过。开窗量到四边都是 3 像素,外缘齐,尽头是方的。
   预览 D:\Luos\work\panel_setting.png、panel_record.png。预览窗口已关。
+记录(主菜单高亮改为屏幕色 ffe5ee,已完成):
+  选中文字从灰 186 收到线性 255,200,218。短竖线与「<」改成同一色,透明度不变。
+  交换链是 sRGB,写入线性值,屏幕才是 ffe5ee。标题、框线、竖轴白边未动。
+  验证:CCACHE_DISABLE=1 单场景构建通过。开窗采样:选中字、短竖线、「<」均为 #FFE5EE,标题 #FFFFFF,未选中字 #DEDEDE。
+  预览 D:\Luos\work\menu_highlight.png。预览窗口已关。
