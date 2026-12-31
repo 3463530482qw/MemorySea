@@ -21,8 +21,8 @@ void Menu::private_open_items() {
             }
             float tick_alpha = 0.7f * word;
             float chevron_alpha = 0.45f * word;
-            private_line(tick_far, item_center[i] - tick_half, tick_far, item_center[i] + tick_half, mark_z, 255, 200, 218, tick_alpha);
-            private_chevron(chevron_far, item_center[i], chevron_alpha);
+            private_line(tick_far, item_center[i] - tick_half, tick_far, item_center[i] + tick_half, mark_z, 255, 255, 255, tick_alpha);
+            private_chevron(chevron_far, item_center[i], 255, 255, 255, chevron_alpha);
         }
     }
     if (mark > 0.0f) {
@@ -34,8 +34,12 @@ void Menu::private_open_items() {
         }
         float tick_alpha = (0.7f + 0.3f * mark) * seen;
         float chevron_alpha = (0.45f + 0.55f * mark) * seen;
-        private_line(tick_x, item_center[index] - tick_half, tick_x, item_center[index] + tick_half, mark_z, 255, 200, 218, tick_alpha);
-        private_chevron(chevron_x, item_center[index], chevron_alpha);
+        float mark_green_f = 255.0f - 55.0f * mark;
+        float mark_blue_f = 255.0f - 37.0f * mark;
+        uint8_t mark_green = static_cast<uint8_t>(mark_green_f + 0.5f);
+        uint8_t mark_blue = static_cast<uint8_t>(mark_blue_f + 0.5f);
+        private_line(tick_x, item_center[index] - tick_half, tick_x, item_center[index] + tick_half, mark_z, 255, mark_green, mark_blue, tick_alpha);
+        private_chevron(chevron_x, item_center[index], 255, mark_green, mark_blue, chevron_alpha);
     }
     if (spine <= 0.0f) {
         return;

@@ -392,3 +392,7 @@
   播完后边框伸缩与选中缓动同原来。菜单每次进入重新构造,从其它场景回来会再播。
   验证:单场景构建通过。开窗连拍见全黑、标题、标记滑动、完整画面。入场约 0.45 秒按 A,窗口仍在,直接是完整菜单,选中停在开始。预览窗口已关。
   预览 D:\Luos\work\menu_intro_black.png、menu_intro_title.png、menu_intro_slide.png、menu_intro_done.png。
+记录(主菜单右侧标记未选中保持白色,已完成):
+  短竖线与「<」跟滑动混合走色。停在右边是白,滑到左边才是屏幕色 ffe5ee。选中文字仍是 ffe5ee。
+  验证:单场景构建通过。开窗采样:左侧选中标记 #FFE5EE,右侧未选中标记无粉色。预览窗口已关。
+  预览 D:\Luos\work\menu_highlight.png。

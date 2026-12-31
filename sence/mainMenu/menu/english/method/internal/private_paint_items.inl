@@ -16,8 +16,12 @@ void Menu::private_paint_items() {
         float chevron_x = chevron_far + (chevron_near - chevron_far) * mix;
         float tick_alpha = 0.7f + 0.3f * mix;
         float chevron_alpha = 0.45f + 0.55f * mix;
-        private_line(tick_x, item_center[i] - tick_half, tick_x, item_center[i] + tick_half, mark_z, 255, 200, 218, tick_alpha);
-        private_chevron(chevron_x, item_center[i], chevron_alpha);
+        float mark_green_f = 255.0f - 55.0f * mix;
+        float mark_blue_f = 255.0f - 37.0f * mix;
+        uint8_t mark_green = static_cast<uint8_t>(mark_green_f + 0.5f);
+        uint8_t mark_blue = static_cast<uint8_t>(mark_blue_f + 0.5f);
+        private_line(tick_x, item_center[i] - tick_half, tick_x, item_center[i] + tick_half, mark_z, 255, mark_green, mark_blue, tick_alpha);
+        private_chevron(chevron_x, item_center[i], 255, mark_green, mark_blue, chevron_alpha);
     }
     float reach = diamond_outer * 1.41421356f;
     private_line(spine_x, diamond_y[1] + reach - 1.5f, spine_x, diamond_y[0] - reach + 1.5f, mark_z, 255, 255, 255, 1.0f);
