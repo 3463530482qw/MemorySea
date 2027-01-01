@@ -1,2 +1,0 @@
-int argc;
-char** argv;

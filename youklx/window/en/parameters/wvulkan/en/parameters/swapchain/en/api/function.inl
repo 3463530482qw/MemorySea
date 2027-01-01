@@ -1,2 +1,0 @@
-void createSwapchain();
-void createImageViews();

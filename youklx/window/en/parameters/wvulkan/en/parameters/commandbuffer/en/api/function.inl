@@ -1,2 +1,0 @@
-void createCommandBuffers();
-void recordCommandBuffers();
