@@ -58,6 +58,8 @@ void Battle::private_attack(int side, int slot, const std::string& key, bool ite
     int damage = 0;
     int element_gain = 0;
     bool critical = false;
+    bool broke = false;
+    bool zone_hit = false;
     if (damage_rate > 0) {
         double defense = static_cast<double>(std::max(0, target.defense));
         double value = static_cast<double>(std::max(0, actor.attack)) * damage_rate;
@@ -67,6 +69,15 @@ void Battle::private_attack(int side, int slot, const std::string& key, bool ite
         value *= battle_rule.defense_scale / (battle_rule.defense_scale + defense);
         double technique_mul = 1.0 + (actor.technique - target.technique) * battle_rule.technique_damage_per_point;
         value *= std::clamp(technique_mul, 0.1, 10.0);
+        double zone = private_zone_bonus(actor.damage_increase) * private_zone_bonus(actor.dealt_damage_increase);
+        zone *= private_zone_resist(target.damage_resistance);
+        if (element_rate > 0) {
+            zone *= private_zone_bonus(actor.element_damage_increase);
+            zone *= private_zone_resist(target.element_damage_resistance);
+        }
+        value *= zone;
+        zone_hit = actor.damage_increase != 0 || actor.dealt_damage_increase != 0 || target.damage_resistance != 0
+            || (element_rate > 0 && (actor.element_damage_increase != 0 || target.element_damage_resistance != 0 || actor.element_buildup_increase != 0 || target.element_resistance != 0));
         int active = private_find_technique(technique_now[side][slot].c_str());
         if (active >= 0) {
             value *= technique_row[static_cast<size_t>(active)].final_damage_rate;
@@ -81,20 +92,42 @@ void Battle::private_attack(int side, int slot, const std::string& key, bool ite
         if (critical) {
             value *= static_cast<double>(actor.crit_damage) / 100.0;
         }
-        damage = std::max(1, static_cast<int>(std::llround(value)));
-        target.hp_now = std::max(0, target.hp_now - damage);
         if (element_rate > 0 && target.element_max > 0) {
             int gain = std::max(0, static_cast<int>(std::llround(static_cast<double>(element_rate) * std::max(0, actor.element_control))));
-            element_gain = std::min(gain, target.element_max - target.element_now);
+            gain = std::max(0, static_cast<int>(std::llround(static_cast<double>(gain) * private_zone_bonus(actor.element_buildup_increase) * private_zone_resist(target.element_resistance))));
+            element_gain = gain;
             target.element_now += element_gain;
+            if (target.element_now >= target.element_max) {
+                target.element_now %= target.element_max;
+            }
         }
+        if (element_rate > 0 && target.imbalance_max > 0) {
+            int push = std::max(1, static_cast<int>(std::llround(static_cast<double>(target.imbalance_max) * battle_rule.imbalance_push_rate)));
+            target.imbalance_now += push;
+            if (target.imbalance_now >= target.imbalance_max) {
+                broke = true;
+                target.imbalance_now = 0;
+                target.element_now = 0;
+                value *= battle_rule.imbalance_break_rate;
+            }
+        }
+        damage = std::max(1, static_cast<int>(std::llround(value)));
+        target.hp_now = std::max(0, target.hp_now - damage);
     }
     notice = name + " → " + unit_name[target_side][target_slot] + " -" + std::to_string(damage);
     if (critical) {
         notice += " 暴击";
     }
+    if (zone_hit) {
+        notice += " · 乘区";
+    }
     if (element_gain > 0) {
         notice += " · 元素积蓄 +" + std::to_string(element_gain);
+    }
+    if (broke) {
+        notice += " · 失衡击破";
+    } else if (element_rate > 0 && target.imbalance_max > 0 && damage_rate > 0) {
+        notice += " · 失衡 " + std::to_string(target.imbalance_now) + "/" + std::to_string(target.imbalance_max);
     }
     if (target.hp_now > 0) {
         private_add_buff(target_side, target_slot, *buffs);

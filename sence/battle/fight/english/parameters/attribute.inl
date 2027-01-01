@@ -19,6 +19,13 @@ struct Unit_stat {
     int element_now{0};
     int luck{0};
     int technique{0};
+    int damage_increase{0};
+    int dealt_damage_increase{0};
+    int element_damage_increase{0};
+    int element_buildup_increase{0};
+    int damage_resistance{0};
+    int element_damage_resistance{0};
+    int element_resistance{0};
 };
 using 角色属性 = Unit_stat;
 
@@ -45,6 +52,13 @@ const Stat_field stat_field[] = {
     {"element_gauge", "cap", "empty", &Unit_stat::element_max, &Unit_stat::element_now},
     {"luck", "percent", "none", &Unit_stat::luck, nullptr},
     {"technique", "int", "none", &Unit_stat::technique, nullptr},
-    {"decision_recover", "int", "none", &Unit_stat::decision_recover, nullptr}
+    {"decision_recover", "int", "none", &Unit_stat::decision_recover, nullptr},
+    {"damage_increase", "percent", "soft", &Unit_stat::damage_increase, nullptr},
+    {"dealt_damage_increase", "percent", "soft", &Unit_stat::dealt_damage_increase, nullptr},
+    {"element_damage_increase", "percent", "soft", &Unit_stat::element_damage_increase, nullptr},
+    {"element_buildup_increase", "percent", "soft", &Unit_stat::element_buildup_increase, nullptr},
+    {"damage_resistance", "percent", "soft", &Unit_stat::damage_resistance, nullptr},
+    {"element_damage_resistance", "percent", "soft", &Unit_stat::element_damage_resistance, nullptr},
+    {"element_resistance", "percent", "soft", &Unit_stat::element_resistance, nullptr}
 };
-constexpr int stat_field_count = 15;
+constexpr int stat_field_count = 22;

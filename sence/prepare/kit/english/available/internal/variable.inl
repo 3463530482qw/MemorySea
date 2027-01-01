@@ -33,6 +33,7 @@ int stage_index{1};
 int here_row{-1};
 int here_col{-1};
 bool here_boss{false};
+bool run_cleared{false};
 int trail_count{0};
 int trail_row[16]{};
 int trail_col[16]{};

@@ -24,8 +24,11 @@ void Menu::frame(float pointer_x, float pointer_y, bool click, bool up, bool dow
         return;
     }
     if (setting_open) {
+        setting_hot = private_setting_hit(pointer_x, pointer_y);
         if (back || (click && !in_panel)) {
             setting_open = false;
+        } else if (click && setting_hot) {
+            private_flip_setting();
         }
         private_paint();
         return;

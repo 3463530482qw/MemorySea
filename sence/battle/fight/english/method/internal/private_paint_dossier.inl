@@ -48,23 +48,25 @@ void Battle::private_paint_dossier(int side, int slot) {
     std::string technique_text = "技巧 · " + (technique >= 0 ? technique_row[static_cast<size_t>(technique)].name : std::string("未启用"));
     private_label_base(left + 14.0f, top - 70.0f, 16.0f, technique_text, "left", technique >= 0 ? gold_red : dim_red, technique >= 0 ? gold_green : dim_green, technique >= 0 ? gold_blue : dim_blue, alive ? 0.94f : 0.55f);
     Unit_stat& stat = unit_stat[side][slot];
-    const char* bar_label[4]{"生命", "蓝量", "元素积蓄", "决策"};
-    std::string bar_value[4]{
+    const char* bar_label[5]{"生命", "蓝量", "元素", "失衡", "决策"};
+    std::string bar_value[5]{
         std::to_string(stat.hp_now) + " / " + std::to_string(stat.hp_max),
         std::to_string(stat.mp_now) + " / " + std::to_string(stat.mp_max),
         std::to_string(stat.element_now) + " / " + std::to_string(stat.element_max),
-        std::to_string(stat.decision_now) + " / " + std::to_string(stat.decision) + "  回复+" + std::to_string(std::max(0, stat.decision_recover))
+        std::to_string(stat.imbalance_now) + " / " + std::to_string(stat.imbalance_max),
+        std::to_string(stat.decision_now) + " / " + std::to_string(stat.decision)
     };
-    float bar_ratio[4]{
+    float bar_ratio[5]{
         stat.hp_max > 0 ? std::clamp(static_cast<float>(stat.hp_now) / static_cast<float>(stat.hp_max), 0.0f, 1.0f) : 0.0f,
         stat.mp_max > 0 ? std::clamp(static_cast<float>(stat.mp_now) / static_cast<float>(stat.mp_max), 0.0f, 1.0f) : 0.0f,
         stat.element_max > 0 ? std::clamp(static_cast<float>(stat.element_now) / static_cast<float>(stat.element_max), 0.0f, 1.0f) : 0.0f,
+        stat.imbalance_max > 0 ? std::clamp(static_cast<float>(stat.imbalance_now) / static_cast<float>(stat.imbalance_max), 0.0f, 1.0f) : 0.0f,
         stat.decision > 0 ? std::clamp(static_cast<float>(stat.decision_now) / static_cast<float>(stat.decision), 0.0f, 1.0f) : 0.0f
     };
-    const uint8_t bar_colors[4][3]{{96, 204, 170}, {116, 177, 230}, {230, 178, 104}, {224, 187, 118}};
+    const uint8_t bar_colors[5][3]{{96, 204, 170}, {116, 177, 230}, {230, 178, 104}, {186, 112, 176}, {224, 187, 118}};
     float bar_width = right - left - 28.0f;
-    for (int i = 0; i < 4; i++) {
-        float label_baseline = top - 96.0f - i * 34.0f;
+    for (int i = 0; i < 5; i++) {
+        float label_baseline = top - 92.0f - i * 24.0f;
         float bar_top = label_baseline - 6.0f;
         float bar_bottom = label_baseline - 16.0f;
         uint8_t bar_red = alive ? bar_colors[i][0] : 94;

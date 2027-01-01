@@ -8,6 +8,10 @@ void Route::private_read_progress() {
     here_row = -1;
     here_col = -1;
     here_boss = false;
+    run_cleared = false;
+    ending_open = false;
+    arrival_pending = false;
+    arrived_at = -1.0f;
     trail_count = 0;
     saved_at = -1.0f;
     for (int row = 0; row < map_height; row++) {
@@ -69,6 +73,11 @@ void Route::private_read_progress() {
     here_row = static_cast<int>(row);
     here_col = static_cast<int>(col);
     here_boss = boss;
+    bool cleared = false;
+    if (!root.at_key("cleared").get_bool().get(cleared)) {
+        run_cleared = cleared;
+    }
+    ending_open = run_cleared;
     int trait_i = 0;
     for (simdjson::dom::element item : trait) {
         if (trait_i >= 3) {

@@ -7,5 +7,10 @@ void Route::private_paint() {
     private_paint_nodes();
     private_paint_bar();
     private_paint_back();
+    private_paint_next();
     private_paint_side();
+    private_paint_arrival();
+    private_paint_shop();
+    private_paint_notice();
+    private_paint_ending();
 }

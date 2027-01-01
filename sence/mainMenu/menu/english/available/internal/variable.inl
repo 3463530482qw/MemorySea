@@ -50,3 +50,7 @@ static constexpr int record_map_height = 15;
 static constexpr int record_edge_cap = 7;
 static constexpr int record_trail_cap = 16;
 int record_stage{1};
+bool setting_full{false};
+bool setting_hot{false};
+float setting_row_bottom{400.0f};
+float setting_row_top{560.0f};

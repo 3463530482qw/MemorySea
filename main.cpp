@@ -22,6 +22,14 @@ int main() {
             Gnik_luos::窗口创建信息 窗口创建信息;
             窗口创建信息.批量加载(配置文件.获取("初始化配置"), "window_create_info");
             窗口.创建(窗口创建信息);
+            std::error_code setting_error;
+            if (std::filesystem::exists("json/savadata/setting.json", setting_error) && !setting_error) {
+                配置文件.添加("json/savadata/setting.json", "画面设置");
+                bool full = false;
+                if (!配置文件.获取("画面设置").at_key("fullscreen").get_bool().get(full) && full && 窗口.id != nullptr) {
+                    SDL_SetWindowFullscreen(窗口.id, true);
+                }
+            }
             窗口.time.batch_load(配置文件.获取("初始化配置"), "window_time");
 
             Gnik_luos::图片 临时图片;

@@ -1,4 +1,7 @@
 void Route::private_apply_result() {
+    if (run_cleared) {
+        return;
+    }
     std::error_code error;
     if (!std::filesystem::exists("json/savadata/battle_result.json", error) || error) {
         return;
@@ -19,10 +22,16 @@ void Route::private_apply_result() {
         if (here_boss || trail_count >= 16 || !private_can(map_height, 0)) {
             return;
         }
+        if (stage_index < 5) {
+            private_advance_stage();
+            return;
+        }
         here_boss = true;
         trail_row[trail_count] = map_height;
         trail_col[trail_count] = 0;
         trail_count += 1;
+        run_cleared = true;
+        ending_open = true;
         private_write_progress();
         return;
     }

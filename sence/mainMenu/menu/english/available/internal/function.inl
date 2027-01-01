@@ -27,3 +27,7 @@ void private_open_items();
 void private_paint_panel();
 void private_paint_record();
 void private_paint_setting();
+void private_read_setting();
+void private_write_setting();
+void private_flip_setting();
+bool private_setting_hit(float x, float y) const;

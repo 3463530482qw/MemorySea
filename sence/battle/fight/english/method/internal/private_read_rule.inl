@@ -32,12 +32,19 @@ void Battle::private_read_rule() {
     battle_rule.loot_character_rate = read_rate("loot_character_rate");
     battle_rule.max_actions_per_turn = static_cast<int>(read_rate("max_actions_per_turn"));
     battle_rule.max_loot_rounds = static_cast<int>(read_rate("max_loot_rounds"));
+    battle_rule.zone_scale = read_rate("zone_scale");
+    battle_rule.imbalance_push_rate = read_rate("imbalance_push_rate");
+    battle_rule.imbalance_break_rate = read_rate("imbalance_break_rate");
     if (battle_rule.defense_scale <= 0.0 || battle_rule.enemy_max_hp_rate <= 0.0 || battle_rule.enemy_damage_rate < 0.0
         || battle_rule.hp_recover_rate < 0.0 || battle_rule.currency_amount < 0) {
         throw std::runtime_error("Battle::private_read_rule => invalid recovery rule");
     }
     if (battle_rule.max_actions_per_turn <= 0 || battle_rule.max_loot_rounds <= 0) {
         throw std::runtime_error("Battle::private_read_rule => invalid limit");
+    }
+    if (battle_rule.zone_scale < 0.0 || battle_rule.imbalance_push_rate < 0.0 || battle_rule.imbalance_push_rate > 1.0
+        || battle_rule.imbalance_break_rate <= 0.0) {
+        throw std::runtime_error("Battle::private_read_rule => invalid zone rule");
     }
     double rates[] = {
         battle_rule.loot_repeat_rate, battle_rule.loot_item_rate, battle_rule.loot_skill_rate,

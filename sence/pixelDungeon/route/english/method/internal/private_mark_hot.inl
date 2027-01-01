@@ -1,6 +1,8 @@
 void Route::private_mark_hot() {
     int pick = private_pick(pointer_x, pointer_y);
     hot_save = pick == 1;
+    hot_next = pick == 3;
+    hot_leave = pick == 4;
     hot_boss = pick == 2;
     hot_row = -1;
     hot_col = -1;

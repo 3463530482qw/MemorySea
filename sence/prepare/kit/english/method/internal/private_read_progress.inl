@@ -39,6 +39,11 @@ void Prepare::private_read_progress() {
     here_row = static_cast<int>(row);
     here_col = static_cast<int>(col);
     here_boss = boss;
+    run_cleared = false;
+    bool cleared = false;
+    if (!root.at_key("cleared").get_bool().get(cleared)) {
+        run_cleared = cleared;
+    }
     for (int i = 0; i < 3; i++) {
         int64_t value = 0;
         if (trait.at(i).get_int64().get(value)) {

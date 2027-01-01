@@ -12,7 +12,12 @@ void Battle::private_read_stat(Unit_stat& stat, simdjson::dom::element item) {
         }
     }
     for (int i = 0; i < stat_field_count; i++) {
-        int value = private_number(stats, stat_field[i].key, "Battle::private_read_stat");
+        int value = 0;
+        if (std::string(stat_field[i].start) == "soft") {
+            value = private_soft_number(stats, stat_field[i].key);
+        } else {
+            value = private_number(stats, stat_field[i].key, "Battle::private_read_stat");
+        }
         stat.*(stat_field[i].value) = value;
         if (stat_field[i].now == nullptr) {
             continue;

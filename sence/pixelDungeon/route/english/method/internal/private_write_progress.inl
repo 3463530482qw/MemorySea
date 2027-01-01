@@ -19,6 +19,8 @@ void Route::private_write_progress() {
     body += std::to_string(here_col);
     body += ",\n    \"here_boss\": ";
     body += here_boss ? "true" : "false";
+    body += ",\n    \"cleared\": ";
+    body += run_cleared ? "true" : "false";
     body += ",\n    \"trail_row\": [";
     for (int i = 0; i < trail_count; i++) {
         if (i > 0) {

@@ -95,6 +95,9 @@ struct Battle_rule {
     double loot_character_rate{0.05};
     int max_actions_per_turn{32};
     int max_loot_rounds{1000};
+    double zone_scale{0.01};
+    double imbalance_push_rate{0.34};
+    double imbalance_break_rate{1.5};
 };
 
 struct Battle_action {

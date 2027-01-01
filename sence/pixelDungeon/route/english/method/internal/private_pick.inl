@@ -1,6 +1,15 @@
 int Route::private_pick(float x, float y) const {
+    if (ending_open) {
+        if (private_inside(x, y, leave_left, leave_bottom, leave_right, leave_top)) {
+            return 4;
+        }
+        return 0;
+    }
     if (private_inside(x, y, back_left, back_bottom, back_right, back_top)) {
         return 1;
+    }
+    if (private_can_advance() && private_inside(x, y, next_left, next_bottom, next_right, next_top)) {
+        return 3;
     }
     if (!private_inside(x, y, view_left, view_bottom, bar_left, view_top)) {
         return 0;

@@ -45,3 +45,7 @@ using 菜单 = Menu;
 #include "english/method/internal/private_paint_panel.inl"
 #include "english/method/internal/private_paint_record.inl"
 #include "english/method/internal/private_paint_setting.inl"
+#include "english/method/internal/private_read_setting.inl"
+#include "english/method/internal/private_write_setting.inl"
+#include "english/method/internal/private_flip_setting.inl"
+#include "english/method/internal/private_setting_hit.inl"

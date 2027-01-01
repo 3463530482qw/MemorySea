@@ -13,5 +13,8 @@
     "loot_stance_rate": 0.1,
     "loot_character_rate": 0.05,
     "max_actions_per_turn": 32,
-    "max_loot_rounds": 1000
+    "max_loot_rounds": 1000,
+    "zone_scale": 0.01,
+    "imbalance_push_rate": 0.34,
+    "imbalance_break_rate": 1.5
 }
